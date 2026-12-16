@@ -15,16 +15,25 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 96px;display:flex;flex-direction:column;gap:56px}
+.wrap{max-width:760px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 96px;display:flex;flex-direction:column;gap:56px}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:700;letter-spacing:-.02em}
 h2{font-size:1.6rem;font-weight:700}
 h3{font-size:1.1rem;font-weight:500}
 p{margin:0}
 a{color:var(--accent)}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
-nav a{text-decoration:none;font-weight:600}
-nav a:hover{text-decoration:underline}
+.toc{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.95rem}
+.toc a{text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.lang a{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-decoration:none;color:var(--muted);padding:3px 11px;border-radius:999px;min-width:40px;text-align:center}
+.lang a:hover{color:var(--fg)}
+.lang a[aria-current]{background:var(--accent);color:var(--bg)}
+html{scroll-padding-top:64px}
 .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
 .lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
 header{display:flex;flex-direction:column;gap:14px}

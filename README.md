@@ -30,7 +30,7 @@ Pozor: synchronizace pokaždé přepíše celou sekci `program` v `program.json`
 
 ## Základní info
 
-V `program.json` pod `info` jsou údaje, které se nemění každý týden: `start` a `end` (sezóna), `time`, `place`, `price`, `hosts`, `contact` (e-mail se zobrazí jako odkaz) a časy průběhu večera `t1`–`t4`. Upravíš je přímo na GitHubu (tužka → Commit changes). Prázdné pole se na webu nezobrazí.
+V `program.json` pod `info` jsou údaje, které se nemění každý týden: `start` a `end` (sezóna), `time`, `place`, `price`, `hosts`, `contact` (e-mail se zobrazí jako odkaz) a časy průběhu večera `t1`–`t4`. Upravíš je přímo na GitHubu (tužka → Commit changes). Prázdné pole se na webu nezobrazí. Anglická verze (`/en/`) bere stejné údaje, ale co je v `info_en`, má přednost (cena, kdo vede, časy). Poznámky z kalendáře se nepřekládají.
 
 Formát jednoho dne v `program` (kdyby bylo potřeba bez kalendáře):
 
@@ -42,7 +42,7 @@ Formát jednoho dne v `program` (kdyby bylo potřeba bez kalendáře):
 
 ## Soubory
 
-- `index.html` – hlavní stránka (texty o průběhu večera, „Jdeš poprvé?“, zkrácené guidelines)
+- `index.html` – hlavní stránka (česky), `en/index.html` – anglická verze (texty o průběhu večera, „Jdeš poprvé?“, zkrácené guidelines)
 - `guidelines.html`, `guidelines.pdf` – celé guidelines Available Collective
 - `program.json` – program a základní info
 - `app.js`, `style.css` – vykreslení a vzhled

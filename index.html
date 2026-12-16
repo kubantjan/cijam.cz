@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,6 +9,8 @@
 <meta property="og:description" content="Jam kontaktní improvizace v Praze každé úterý. Program, co čekat a guidelines.">
 <meta property="og:url" content="https://cijam.cz/">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="cs" href="https://cijam.cz/">
+<link rel="alternate" hreflang="en" href="https://cijam.cz/en/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +19,10 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="./">cijam<span>.cz</span></a>
+  <nav class="lang" aria-label="Jazyk / Language"><a href="./" aria-current="page" lang="cs">CZ</a><a href="en/" hreflang="en" lang="en">EN</a></nav>
+</div></div>
 <div id="site" class="wrap">
   <header>
     <span class="eyebrow">Kontaktní improvizace · každé úterý · Praha</span>
@@ -30,12 +36,11 @@
       <span data-wrap="hosts">Vedou: <b data-f="hosts"></b></span>
       <span><b>Bez registrace, stačí přijít.</b></span>
     </div>
-    <nav aria-label="Na stránce">
+    <nav class="toc" aria-label="Na stránce">
       <a href="#program">Program</a>
       <a href="#prubeh">Jak večer probíhá</a>
       <a href="guidelines.html">Guidelines</a>
       <a href="#poprve">Jdeš poprvé?</a>
-      <a href="#en" lang="en">English</a>
     </nav>
   </header>
 
@@ -84,14 +89,6 @@
       <div><h3>Co si vzít a jak se připravit</h3><ul><li>Hladké, čisté a pohodlné oblečení, ideálně dlouhé rukávy. Chrániče na kolena se hodí.</li><li>Tančí se naboso. Kdo potřebuje boty, vezme si měkkou obuv, kterou nenosí venku.</li><li>Bez přezek, pásků a šperků. Zastřižené nehty na rukou i nohou.</li><li>Bez parfémů a oblečení se zvířecími chlupy. Láhev s vodou.</li></ul></div>
       <div><h3>Co tě čeká</h3><ul><li>Vítáni jsou tanečníci všech úrovní. Úvod na začátku tě do toho provede.</li><li>Jam je pro praxi, ne pro výuku. Na lekce se zeptej v závěrečném kruhu.</li><li>Klidně přijď jen se podívat, sedět u kraje je v pořádku.</li><li>Kdo je pod vlivem omamných látek, bude požádán, aby odešel.</li></ul></div>
     </div>
-  </section>
-
-  <section id="en" lang="en" aria-labelledby="h-en">
-    <h2 id="h-en">In English</h2>
-    <p>Regular dance jams of contact improvisation with Available Collective and guests. A place where we can get inspired together and practice contact improvisation: search for your own free dance or dance with a partner, joint movement, center of gravity and movement possibilities in physical dialogue.</p>
-    <p>We start and finish together in a circle, with a short guided introduction at the beginning to get “into the body”. The program above shows for each Tuesday whether it is a <b>silent jam</b>, <b>live music</b> or a <b>playlist</b>.</p>
-    <p>Every Tuesday 18:30–20:30 from 5 January to 29 June 2027 · Wenzigova 1982/20, 120 00 Praha 2 · Contribution for rent, organization, music and hosting: 200 CZK, free for Ukrainian dancers · No registration needed, just come on time.</p>
-    <p>Before coming, please read our guidelines: <a href="https://drive.google.com/file/d/13XK_FpTRJsTSl8TxnfmsS0wOGuRyvtVU/view">EN_WelcomeDocument_CI_JAM_Prague.pdf</a></p>
   </section>
 
   <footer>
