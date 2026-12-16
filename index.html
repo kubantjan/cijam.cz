@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CI jam Praha · kontaktní improvizace každé úterý</title>
+<meta name="description" content="Jam kontaktní improvizace v Praze každé úterý. Program na další týdny: silent jam, živá hudba nebo playlist. Co čekat a guidelines jamu.">
+<meta property="og:title" content="CI jam Praha · každé úterý">
+<meta property="og:description" content="Jam kontaktní improvizace v Praze každé úterý. Program, co čekat a guidelines.">
+<meta property="og:url" content="https://cijam.cz/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="site" class="wrap">
+  <header>
+    <span class="eyebrow">Kontaktní improvizace · každé úterý · Praha</span>
+    <h1 data-f="name">Jam kontaktní improvizace</h1>
+    <p class="lede">S radostí zveme na pravidelný taneční jam kontaktní improvizace s Available Collectivem a hosty. Jam je místo, kde se můžeme společně inspirovat a praktikovat kontaktní improvizaci. Hledat vlastní svobodný tanec či tanec s partnerem, společný pohyb, těžiště a pohybové možnosti ve fyzickém dialogu.</p>
+    <p>Začínáme a končíme společně v kruhu, na začátku je krátký vedený úvod, abychom se pomalu dostali „do těla“. Níže najdeš na každé úterý, jestli bude ticho, živá hudba, nebo playlist.</p>
+    <div class="facts">
+      <span>Kdy: <b>každé úterý</b> <b data-f="time"></b><span data-wrap="season">, <span data-f="season"></span></span></span>
+      <span data-wrap="place">Kde: <b data-f="place"></b></span>
+      <span data-wrap="price">Příspěvek na prostor, organizaci, hudbu a hostování: <b data-f="price"></b></span>
+      <span data-wrap="hosts">Vedou: <b data-f="hosts"></b></span>
+      <span><b>Bez registrace, stačí přijít.</b></span>
+    </div>
+    <nav aria-label="Na stránce">
+      <a href="#program">Program</a>
+      <a href="#prubeh">Jak večer probíhá</a>
+      <a href="guidelines.html">Guidelines</a>
+      <a href="#poprve">Jdeš poprvé?</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="h-next">
+    <span class="eyebrow" id="h-next">Nejbližší jam</span>
+    <div id="next-jam" class="next"><p class="desc">Načítám program…</p></div>
+  </section>
+
+  <section id="program" aria-labelledby="h-weeks">
+    <h2 id="h-weeks">Program na další úterý</h2>
+    <ul id="weeks" class="weeks"></ul>
+    <div class="legend">
+      <div><span class="chip m-silent"><i></i>Silent jam</span><p>Bez hudby. Slyšíš dech, kroky a podlahu. Dobré pro poslouchání partnera a jemnou práci s vahou.</p></div>
+      <div><span class="chip m-hudebnik"><i></i>Živá hudba</span><p>Hraje hudebník přímo v sále a reaguje na tanec. Tanec a hudba se navzájem ovlivňují.</p></div>
+      <div><span class="chip m-playlist"><i></i>Playlist</span><p>Pouštíme připravenou hudbu. Mezi skladbami bývají i chvíle ticha.</p></div>
+    </div>
+  </section>
+
+  <section id="prubeh" aria-labelledby="h-flow">
+    <h2 id="h-flow">Jak večer probíhá</h2>
+    <ol class="flow">
+      <li><span class="tm" data-f="t1"></span><div class="bd"><h3>Příchod</h3><p>Převlékni se, odlož věci, zuj boty. Tančí se naboso nebo v ponožkách.</p></div></li>
+      <li><span class="tm" data-f="t2"></span><div class="bd"><h3>Úvodní kruh a vedený úvod</h3><p>Začínáme společně v kruhu a krátce si připomeneme pravidla. Pak krátký vedený úvod, abychom se pomalu dostali „do těla“: třeba small dance ve stoje, uvolnění, spirála do podlahy, válení, práce ve dvojicích. Hodí se i pro úplné začátečníky.</p></div></li>
+      <li><span class="tm" data-f="t3"></span><div class="bd"><h3>Otevřený jam</h3><p>Volný tanec bez vedení. Můžeš tančit sólo, v duetu, ve skupince, nebo sedět u kraje a dívat se. Do tance i z tance se vstupuje kdykoli.</p></div></li>
+      <li><span class="tm" data-f="t4"></span><div class="bd"><h3>Závěrečný kruh</h3><p>Končíme společně v kruhu. Krátké ztišení a prostor říct jednu věc, se kterou odcházíš. Nikdo nemusí mluvit.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="guidelines" aria-labelledby="h-rules">
+    <h2 id="h-rules">Guidelines jamu</h2>
+    <p>Na jamu se řídíme guidelines, které sepsal Available Collective. Před prvním příchodem si je prosím pozorně přečti. Pokud jsi tu poprvé, požádej někoho, aby tě seznámil s facilitátorem. Fotky a videa jen s výslovným souhlasem tanečníků i facilitátora. <a href="guidelines.html">Celé guidelines</a> · <a href="guidelines.pdf">PDF</a></p>
+    <ol class="rules">
+      <li><b>Nasloucháme a respektujeme své partnery.</b><span>Vnímáme „ano“ a respektujeme „ne“. Nevnucujeme kontakt a nebráníme partnerovi v opuštění tance. Neprojevujeme nevyžádanou agresi ani sexualitu a vědomě se nedotýkáme ňader a genitálií jiného tanečníka.</span></li>
+      <li><b>Reflektujeme své záměry.</b><span>Kontaktní improvizace není pozvánkou k romantickému nebo erotickému doteku ani ke vztahu mimo parket. Pokud přijde vzrušení, uvědomíme si ho, necháme ho odeznít nebo tanec ukončíme.</span></li>
+      <li><b>Pečujeme o sebe.</b><span>Každý komunikuje své fyzické a emoční hranice. Říkáme „NE“ nebo „STOP“. Tanec můžeme kdykoli opustit: odejít, dát ruce do modlitební pozice, říct „Děkuji“. S hranicemi pomůže facilitátor.</span></li>
+      <li><b>Podporujeme soustředěné prostředí.</b><span>Parket není parkovací zóna. Kdo pozoruje, protahuje se nebo si povídá, je na okraji místnosti, potichu a bez telefonu.</span></li>
+      <li><b>Tančíme bezpečně.</b><span>Oči otevřené, pozornost na celý jam. Začínáme jemně a váhu dáváme postupně. Neuchopujeme končetiny partnera, hlavně při zvedání, aby mohl bezpečně padat.</span></li>
+      <li><b>Děti jsou vítány za určitých podmínek.</b><span>Jen po domluvě s organizátory alespoň den předem a s dospělým, který je na parketu za dítě zodpovědný. I děti mají své hranice.</span></li>
+    </ol>
+    <p><b>Necítíš se bezpečně?</b> Přeruš tanec a řekni to partnerovi. Když to nejde vyřešit, promluv si s facilitátorem.</p>
+  </section>
+
+  <section id="poprve" aria-labelledby="h-first">
+    <h2 id="h-first">Jdeš poprvé?</h2>
+    <div class="cols">
+      <div><h3>Co si vzít a jak se připravit</h3><ul><li>Hladké, čisté a pohodlné oblečení, ideálně dlouhé rukávy. Chrániče na kolena se hodí.</li><li>Tančí se naboso. Kdo potřebuje boty, vezme si měkkou obuv, kterou nenosí venku.</li><li>Bez přezek, pásků a šperků. Zastřižené nehty na rukou i nohou.</li><li>Bez parfémů a oblečení se zvířecími chlupy. Láhev s vodou.</li></ul></div>
+      <div><h3>Co tě čeká</h3><ul><li>Vítáni jsou tanečníci všech úrovní. Úvod na začátku tě do toho provede.</li><li>Jam je pro praxi, ne pro výuku. Na lekce se zeptej v závěrečném kruhu.</li><li>Klidně přijď jen se podívat, sedět u kraje je v pořádku.</li><li>Kdo je pod vlivem omamných látek, bude požádán, aby odešel.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="en" lang="en" aria-labelledby="h-en">
+    <h2 id="h-en">In English</h2>
+    <p>Regular dance jams of contact improvisation with Available Collective and guests. A place where we can get inspired together and practice contact improvisation: search for your own free dance or dance with a partner, joint movement, center of gravity and movement possibilities in physical dialogue.</p>
+    <p>We start and finish together in a circle, with a short guided introduction at the beginning to get “into the body”. The program above shows for each Tuesday whether it is a <b>silent jam</b>, <b>live music</b> or a <b>playlist</b>.</p>
+    <p>Every Tuesday 18:30–20:30 from 5 January to 29 June 2027 · Wenzigova 1982/20, 120 00 Praha 2 · Contribution for rent, organization, music and hosting: 200 CZK, free for Ukrainian dancers · No registration needed, just come on time.</p>
+    <p>Before coming, please read our guidelines: <a href="https://drive.google.com/file/d/13XK_FpTRJsTSl8TxnfmsS0wOGuRyvtVU/view">EN_WelcomeDocument_CI_JAM_Prague.pdf</a></p>
+  </section>
+
+  <footer>
+    <p data-wrap="contact">Kontakt na organizátory: <span data-f="contact"></span></p>
+    <p>Pořádá Available Collective a hosté.</p>
+  </footer>
+</div>
+<noscript><p style="text-align:center">Program se zobrazí po zapnutí JavaScriptu.</p></noscript>
+</body>
+</html>

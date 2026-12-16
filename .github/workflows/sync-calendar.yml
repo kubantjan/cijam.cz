@@ -1,0 +1,38 @@
+name: Synchronizace programu z kalendáře
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # každou hodinu
+  workflow_dispatch:        # ruční spuštění v záložce Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-calendar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Stáhnout kalendář a přepsat program.json
+        env:
+          CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
+        run: python scripts/sync_calendar.py
+      - name: Uložit změny
+        run: |
+          if git diff --quiet program.json; then
+            echo "Program se nezměnil."
+            exit 0
+          fi
+          git config user.name "cijam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add program.json
+          git commit -m "Program: aktualizace z kalendáře"
+          git push
