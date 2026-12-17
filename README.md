@@ -1,67 +1,83 @@
 # cijam.cz
 
-Web úterního jamu kontaktní improvizace v Praze. Čistě statický web (HTML, CSS, JS), hostovaný na GitHub Pages.
+Web úterního jamu kontaktní improvizace v Praze. Statický web postavený na Jekyllu, hostovaný na GitHub Pages (Pages ho sestaví samo po každém pushi do `main`). Program na jednotlivá úterý se bere z Google Kalendáře.
 
-## Program se bere z Google Kalendáře
+## Kde co upravit
 
-Program na jednotlivá úterý se každou hodinu automaticky stáhne z kalendáře **Úterní CI Jams** (GitHub Action `.github/workflows/sync-calendar.yml`) a zapíše do `program.json`. Ručně ho jde spustit v záložce **Actions → Synchronizace programu z kalendáře → Run workflow**.
+| Chci změnit… | Soubor |
+|---|---|
+| program (hudba, kdo hostuje, poznámka, zrušení) | **Google Kalendář „Úterní CI Jams“**, ne soubor (viz níže) |
+| místo, čas, cenu, kdo vede, kontakt, začátek a konec sezóny, časy průběhu večera | `program.json` → `info` (anglické varianty v `info_en`) |
+| texty stránky (nadpisy, „O jamu“, průběh večera, „Jdeš poprvé?“, menu) v CZ i EN | `_data/texts.yml` |
+| pořadatele a jejich odkazy | `_config.yml` → `organizers` |
+| guidelines (doslovný text z PDF) | `_includes/guidelines/cs.md`, `_includes/guidelines/en.md` |
+| texty, které skládá JavaScript (stav „Koná se“, odpočet, popisky hudby) | `app.js` → objekt `T` |
+| vzhled | `style.css` |
+| fotka v záhlaví | `img/jam.jpg` + `img/jam.webp` (1200×628) |
+
+Jednoduché úpravy jdou přímo na GitHubu: otevři soubor, tužka (Edit), **Commit changes**. Web se aktualizuje během minuty.
+
+## Struktura
+
+```
+_config.yml               nastavení Jekyllu, pořadatelé
+_data/texts.yml           všechny statické texty (cs, en)
+_data/languages.yml       pořadí jazyků v přepínači
+_layouts/default.html     <head>, horní lišta
+_layouts/home.html        úvodní stránka (jedna šablona pro CZ i EN)
+_layouts/guidelines.html  stránka s guidelines
+_includes/                horní lišta, pořadatelé, guidelines
+index.html, en/index.html, guidelines.html, en/guidelines.html
+                          jen hlavičky (jazyk, šablona), obsah je v šablonách
+app.js                    načte program.json, vykreslí příští jam a další úterky
+program.json              info o jamu + program (program přepisuje synchronizace)
+scripts/sync_calendar.py  převod kalendáře na program.json
+tests/                    testy synchronizace
+```
+
+Novou sekci úvodní stránky přidáš do `_layouts/home.html` a texty k ní do obou jazyků v `_data/texts.yml`.
+
+## Program z Google Kalendáře
+
+GitHub Action `.github/workflows/sync-calendar.yml` každou hodinu stáhne kalendář (tajná iCal adresa v secretu `GOOGLE_CALENDAR`) a přepíše sekci `program` v `program.json`. Když se něco změní, aktualizuje i `updated` (na webu „Program aktualizován …“). Ručně: **Actions → Synchronizace programu z kalendáře → Run workflow**.
 
 ### Jak psát události v kalendáři
 
-- **Název** události: `Jam <kdo hostuje>`, např. `Jam Anna a Honza`. Na webu se ukáže „Hostuje Anna a Honza“. Samotné `Jam` = hosté zatím nejsou.
-- **Popis** události, každá věc na vlastním řádku:
+- **Název:** `Jam <kdo hostuje>`, např. `Jam Anna a Honza` → „Hostuje Anna a Honza“. Samotné `Jam` = hosté zatím nejsou. Jména piš tak, jak mají být na webu.
+- **Popis**, každá věc na vlastní řádek:
   - `Hudba: Dan` → živá hudba, „Hraje Dan“
   - `Hudba: silent` → silent jam
   - `Hudba: playlist Anna` → playlist, „Pouští Anna“
   - `Hostuje: Adam` → přepíše hosty z názvu
-  - jakýkoli jiný řádek → veřejná poznámka (např. „Začínáme výjimečně v 19:00“)
+  - jakýkoli jiný řádek → veřejná poznámka
   - řádek začínající `//` → interní, na web se nedostane
-- **Zrušený jam**: dej do názvu „zrušeno“ (např. `Jam zrušeno`). Smazaná událost se na webu ukáže jako „Upřesníme“.
-- **Soukromá událost** (Viditelnost: Soukromé) se na web nedostane vůbec.
+- **Zrušení:** `zrušeno` v názvu (např. `Jam zrušeno`). Událost nemaž, smazané úterý se ukáže jako „Upřesníme“.
+- **Soukromá událost** (Viditelnost: Soukromé) se na web nedostane.
+- U opakované události upravuj jen „Tuto událost“.
 
-### Jednorázové nastavení napojení
+Stav na webu: událost v kalendáři = **Koná se**, `zrušeno` = **Nekoná se**, žádná událost = **Upřesníme**.
 
-1. Google Kalendář → Nastavení kalendáře **Úterní CI Jams** → *Integrace kalendáře* → zkopíruj **Tajnou adresu ve formátu iCal**. Kalendář tím nemusí být veřejný.
-2. GitHub repozitář → **Settings → Secrets and variables → Actions → New repository secret**, název `GOOGLE_CALENDAR`, hodnota = ta adresa.
-3. **Settings → Actions → General → Workflow permissions**: „Read and write permissions“.
-4. V **Actions** spusť workflow ručně a zkontroluj, že `program.json` je správně.
+Synchronizace přepisuje celou sekci `program`, ruční úpravy programu v souboru proto vydrží jen do další synchronizace.
 
-Pozor: synchronizace pokaždé přepíše celou sekci `program` v `program.json`. Ruční úpravy programu proto dělej v kalendáři, ne v souboru.
+## Kontroly
 
-## Základní info
-
-V `program.json` pod `info` jsou údaje, které se nemění každý týden: `start` a `end` (sezóna), `time`, `place`, `price`, `hosts`, `contact` (e-mail se zobrazí jako odkaz) a časy průběhu večera `t1`–`t4`. Upravíš je přímo na GitHubu (tužka → Commit changes). Prázdné pole se na webu nezobrazí. Anglická verze (`/en/`) bere stejné údaje, ale co je v `info_en`, má přednost (cena, kdo vede, časy). Poznámky z kalendáře se nepřekládají.
-
-Formát jednoho dne v `program` (kdyby bylo potřeba bez kalendáře):
-
-```json
-"2027-01-12": { "mode": "hudebnik", "who": "Dan", "host": "Janka", "note": "" }
-```
-
-`mode`: `silent`, `hudebnik`, `playlist`, `zruseno`, nebo prázdné („Upřesníme“).
-
-## Soubory
-
-- `index.html` – hlavní stránka (česky), `en/index.html` – anglická verze (texty o průběhu večera, „Jdeš poprvé?“, zkrácené guidelines)
-- `guidelines.html`, `guidelines.pdf` – celé guidelines Available Collective
-- `program.json` – program a základní info
-- `app.js`, `style.css` – vykreslení a vzhled
-- `scripts/sync_calendar.py` – převod kalendáře na `program.json`
-- `CNAME` – doména cijam.cz pro GitHub Pages
-
-## Hosting a doména
-
-1. V repozitáři: **Settings → Pages → Build and deployment → Deploy from a branch**, větev `main`, složka `/ (root)`.
-2. U registrátora domény cijam.cz nastav DNS:
-   - `A` záznamy pro `cijam.cz`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` (volitelné): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` pro `www`: `kubantjan.github.io`
-3. V **Settings → Pages** zadej Custom domain `cijam.cz` a po ověření zapni **Enforce HTTPS**.
+`.github/workflows/check.yml` při každém pushi spustí testy synchronizace, zkontroluje `program.json` a zkusí web sestavit Jekyllem.
 
 ## Lokální náhled
 
 ```sh
-python3 -m http.server 8000
+gem install jekyll -v 3.10.0 && gem install kramdown-parser-gfm webrick
+jekyll serve        # http://localhost:4000
 ```
 
-a otevři http://localhost:8000 (přímé otevření souboru z disku program nenačte).
+Synchronizace a testy:
+
+```sh
+pip install -r scripts/requirements.txt
+python -m unittest discover tests
+CAL_ICS_URL='https://…/basic.ics' python scripts/sync_calendar.py
+```
+
+## Hosting a doména
+
+GitHub Pages: **Settings → Pages → Deploy from a branch**, `main`, `/ (root)`, Custom domain `cijam.cz`, Enforce HTTPS. DNS u Gigaserveru: A záznamy `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (+ AAAA `2606:50c0:800X::153`), `www` CNAME `kubantjan.github.io`.
