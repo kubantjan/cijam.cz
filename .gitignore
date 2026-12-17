@@ -2,3 +2,4 @@ __pycache__/
 *.ics
 _site/
 !tests/fixtures/*.ics
+!jamy.ics

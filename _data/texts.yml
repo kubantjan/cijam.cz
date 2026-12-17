@@ -19,6 +19,9 @@ cs:
   loading: Načítám program…
   noscript: Program se zobrazí po zapnutí JavaScriptu.
   program_title: Další úterky
+  subscribe: Odebírat všechny jamy v kalendáři
+  subscribe_google: Google Kalendář
+  subscribe_other: Apple, Outlook a další
   legend:
     - { mode: silent, label: Silent jam, text: bez hudby }
     - { mode: hudebnik, label: Živá hudba, text: hraje hudebník v sále }
@@ -86,6 +89,9 @@ en:
   loading: Loading the program…
   noscript: Enable JavaScript to see the program.
   program_title: Upcoming Tuesdays
+  subscribe: Subscribe to all jams in your calendar
+  subscribe_google: Google Calendar
+  subscribe_other: Apple, Outlook and others
   legend:
     - { mode: silent, label: Silent jam, text: no music }
     - { mode: hudebnik, label: Live music, text: a musician plays in the room }

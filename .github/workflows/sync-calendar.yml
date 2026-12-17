@@ -21,18 +21,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
-      - name: Stáhnout kalendář a přepsat program.json
+      - name: Stáhnout kalendář a přepsat program.json a jamy.ics
         env:
           CAL_ICS_URL: ${{ secrets.GOOGLE_CALENDAR }}
         run: python scripts/sync_calendar.py
       - name: Uložit změny
         run: |
-          if git diff --quiet program.json; then
+          if git diff --quiet program.json jamy.ics; then
             echo "Program se nezměnil."
             exit 0
           fi
           git config user.name "cijam-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add program.json
+          git add program.json jamy.ics
           git commit -m "Program: aktualizace z kalendáře"
           git push

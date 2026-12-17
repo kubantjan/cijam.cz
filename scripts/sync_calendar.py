@@ -33,6 +33,9 @@ import recurring_ical_events
 TZ = ZoneInfo("Europe/Prague")
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAM = ROOT / "program.json"
+FEED = ROOT / "jamy.ics"
+SITE_URL = "https://cijam.cz/"
+MUSIC = {"silent": "Silent jam (bez hudby)", "hudebnik": "Živá hudba", "playlist": "Playlist", "": "Hudbu upřesníme"}
 
 
 def clean_text(raw):
@@ -145,6 +148,41 @@ def dump_site(site):
     return out + "\n"
 
 
+def build_feed(site):
+    """Veřejný kalendář k odběru (jamy.ics): jen data z program.json, zrušené jamy vynechá."""
+    info = site.get("info", {})
+    m = re.search(r"(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})", info.get("time", ""))
+    h1, m1, h2, m2 = map(int, m.groups()) if m else (18, 30, 20, 30)
+    cal = icalendar.Calendar()
+    cal.add("prodid", "-//cijam.cz//jamy//CS")
+    cal.add("version", "2.0")
+    cal.add("x-wr-calname", "CI jamy Praha")
+    cal.add("x-wr-timezone", "Europe/Prague")
+    cal.add("refresh-interval;value=duration", "PT12H")
+    stamp = dt.datetime.fromisoformat(site["updated"]) if site.get("updated") else dt.datetime.now(TZ)
+    for key, e in site.get("program", {}).items():
+        if e.get("mode") == "zruseno":
+            continue
+        day = dt.date.fromisoformat(key)
+        lines = [MUSIC.get(e.get("mode", ""), "") + (f": {e['who']}" if e.get("who") else "")]
+        if e.get("host"):
+            lines.append(f"Hostuje: {e['host']}")
+        if e.get("note"):
+            lines.append(e["note"])
+        lines.append(SITE_URL)
+        ev = icalendar.Event()
+        ev.add("uid", f"{key}@cijam.cz")
+        ev.add("dtstamp", stamp.astimezone(dt.timezone.utc))
+        ev.add("dtstart", dt.datetime(day.year, day.month, day.day, h1, m1, tzinfo=TZ).astimezone(dt.timezone.utc))
+        ev.add("dtend", dt.datetime(day.year, day.month, day.day, h2, m2, tzinfo=TZ).astimezone(dt.timezone.utc))
+        ev.add("summary", info.get("name") or "Jam kontaktní improvizace")
+        ev.add("location", info.get("place", ""))
+        ev.add("description", "\n".join(lines))
+        ev.add("url", SITE_URL)
+        cal.add_component(ev)
+    return cal.to_ical()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", help="lokální .ics místo CAL_ICS_URL")
@@ -168,6 +206,7 @@ def main():
         site["program"] = program
         site["updated"] = dt.datetime.now(TZ).isoformat(timespec="seconds")
     PROGRAM.write_text(dump_site(site), encoding="utf-8")
+    FEED.write_bytes(build_feed(site))
     print(f"program.json: {len(program)} termínů od {start} do {end}")
 
 

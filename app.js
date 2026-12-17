@@ -22,7 +22,8 @@
       over: 'Sezóna skončila', overDesc: 'Další termíny tu oznámíme, jakmile je budeme znát.',
       updated: 'Program aktualizován ',
       fail: 'Program se teď nepodařilo načíst. Zkus stránku obnovit.',
-      calTitle: 'Jam kontaktní improvizace',
+      calTitle: 'Jam kontaktní improvizace', mapShort: 'Mapa',
+      more: function (n, end) { return 'Všechny termíny do ' + this.date(end) + ' (' + n + ')'; },
       date: function (d, y) { return d.getDate() + '. ' + this.months[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); },
       short: function (d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '.'; },
       stamp: function (d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear(); },
@@ -47,7 +48,8 @@
       over: 'The season is over', overDesc: 'We will announce new dates here as soon as we know them.',
       updated: 'Program updated ',
       fail: 'The program could not be loaded. Please refresh the page.',
-      calTitle: 'Contact improvisation jam',
+      calTitle: 'Contact improvisation jam', mapShort: 'Map',
+      more: function (n, end) { return 'All dates until ' + this.date(end) + ' (' + n + ')'; },
       date: function (d, y) { return d.getDate() + ' ' + this.months[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); },
       short: function (d) { return d.getDate() + ' ' + this.months[d.getMonth()].slice(0, 3); },
       stamp: function (d) { return d.getDate() + ' ' + this.months[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); },
@@ -55,7 +57,7 @@
     }
   }[LANG];
   var MODES = T.modes;
-  var WEEKS = 7;
+  var SHOWN = 6; /* kolik dalších úterků je vidět hned, zbytek je pod rozklikem */
   var DATA;
 
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -77,16 +79,17 @@
   }
   function at(d, h, min) { var x = new Date(d); x.setHours(h, min, 0, 0); return x; }
 
-  /* Úterky od dneška (dnešní se počítá do konce jamu), nejdřív od startu, nejpozději do konce sezóny. */
-  function tuesdays(n) {
+  /* Úterky od dneška (dnešní se počítá do konce jamu), nejdřív od startu, do konce sezóny
+     (bez konce sezóny nejvýš 26 týdnů). */
+  function tuesdays() {
+    var n = 26;
     var now = new Date(), t = times(), d = new Date(now);
     d.setHours(12, 0, 0, 0);
     if (now.getDay() === 2 && now >= at(now, t[2], t[3])) d.setDate(d.getDate() + 1);
     var st = parse(DATA.info.start), end = parse(DATA.info.end), out = [];
     if (st && d < st) d = new Date(st);
     while (d.getDay() !== 2) d.setDate(d.getDate() + 1);
-    for (var i = 0; i < n; i++) {
-      if (end && d > end) break;
+    for (var i = 0; end ? d <= end : i < n; i++) {
       out.push(new Date(d)); d.setDate(d.getDate() + 7);
     }
     return out;
@@ -195,24 +198,72 @@
     }
   }
 
+  /* Jeden úterek jako rozklikávací řádek: nahoře souhrn, po rozkliknutí detail a tlačítka. */
+  function weekItem(d) {
+    var e = entry(d), s = status(e), now = new Date();
+    var li = el('li', 'wk s-' + s), det = el('details'), sum = el('summary');
+    sum.appendChild(el('span', 'wk-date', T.short(d)));
+    sum.appendChild(badge(s));
+    var line = el('span', 'wk-sum');
+    if (s !== 'off') {
+      if (e.mode !== 'nic') line.appendChild(chip(e.mode));
+      if (e.host) line.appendChild(el('span', 'wk-t', T.hosts + e.host));
+    }
+    sum.appendChild(line);
+    det.appendChild(sum);
+
+    var body = el('div', 'wk-body');
+    body.appendChild(el('p', 'wk-full', T.days[d.getDay()] + ' ' + T.date(d, d.getFullYear() !== now.getFullYear()) +
+      ' · ' + (DATA.info.time || '') + ' · ' + (DATA.info.place || '')));
+    var ml = el('p', 'mode-line');
+    ml.appendChild(chip(e.mode));
+    ml.appendChild(el('span', 'wk-t', MODES[e.mode].desc));
+    body.appendChild(ml);
+    if (s !== 'off') {
+      if (whoText(e)) body.appendChild(el('p', 'wk-t', whoText(e)));
+      if (e.host) body.appendChild(el('p', 'wk-t', T.hosts + e.host));
+    }
+    if (e.note) body.appendChild(el('p', 'wk-n', e.note));
+    if (s !== 'off') {
+      var act = el('div', 'actions');
+      var a1 = el('a', 'btn primary', T.addCal); a1.href = gcal(d); a1.target = '_blank'; a1.rel = 'noopener';
+      var a2 = el('a', 'btn', T.mapShort); a2.href = mapUrl(); a2.target = '_blank'; a2.rel = 'noopener';
+      act.appendChild(a1); act.appendChild(a2);
+      body.appendChild(act);
+    }
+    det.appendChild(body);
+    li.appendChild(det);
+    return li;
+  }
+
+  /* Zbytek sezóny pod rozklikem, rozdělený po měsících. */
+  function renderMore(rest) {
+    var more = document.getElementById('more'), box = document.getElementById('more-list');
+    box.textContent = '';
+    more.hidden = !rest.length;
+    if (!rest.length) return;
+    more.querySelector('summary').textContent = T.more(rest.length, rest[rest.length - 1]);
+    var ul = null, month = -1;
+    rest.forEach(function (d) {
+      if (d.getMonth() !== month) {
+        month = d.getMonth();
+        var name = T.months[month];
+        if (LANG === 'cs') name = MONTHS_CS[month];
+        box.appendChild(el('h3', 'month', name));
+        ul = el('ul', 'weeks');
+        box.appendChild(ul);
+      }
+      ul.appendChild(weekItem(d));
+    });
+  }
+  var MONTHS_CS = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
+
   function renderWeeks(list) {
     var ul = document.getElementById('weeks');
     ul.textContent = '';
-    list.slice(1).forEach(function (d) {
-      var e = entry(d), s = status(e), li = el('li', 'wk s-' + s);
-      var head = el('div', 'wk-head');
-      var dd = el('div', 'wk-date', T.short(d));
-      head.appendChild(dd);
-      head.appendChild(badge(s));
-      li.appendChild(head);
-      if (s !== 'off') {
-        if (e.mode !== 'nic') li.appendChild(chip(e.mode));
-        if (whoText(e)) li.appendChild(el('span', 'wk-t', whoText(e)));
-        if (e.host) li.appendChild(el('span', 'wk-t', T.hosts + e.host));
-      }
-      if (e.note) li.appendChild(el('span', 'wk-n', e.note));
-      ul.appendChild(li);
-    });
+    var rest = list.slice(1);
+    rest.slice(0, SHOWN).forEach(function (d) { ul.appendChild(weekItem(d)); });
+    renderMore(rest.slice(SHOWN));
     document.getElementById('program').hidden = list.length < 2;
   }
 
@@ -221,7 +272,7 @@
     .then(function (d) {
       DATA = d; DATA.info = DATA.info || {}; DATA.program = DATA.program || {};
       renderInfo();
-      var list = tuesdays(WEEKS);
+      var list = tuesdays();
       renderNext(list); renderWeeks(list);
     })
     .catch(function () {

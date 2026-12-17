@@ -20,6 +20,8 @@ layout: default
   <section id="program" aria-labelledby="h-weeks">
     <h2 id="h-weeks">{{ t.program_title }}</h2>
     <ul id="weeks" class="weeks"></ul>
+    <details id="more" class="more" hidden><summary></summary><div id="more-list"></div></details>
+    <p class="subscribe">{{ t.subscribe }}: <a href="https://calendar.google.com/calendar/r?cid=webcal://cijam.cz/jamy.ics" target="_blank" rel="noopener">{{ t.subscribe_google }}</a> · <a href="webcal://cijam.cz/jamy.ics">{{ t.subscribe_other }}</a></p>
     <p class="legend">
       {%- for l in t.legend %}<span class="lg"><span class="chip m-{{ l.mode }}"><i></i></span><b>{{ l.label }}</b> {{ l.text }}</span>{% endfor -%}
     </p>

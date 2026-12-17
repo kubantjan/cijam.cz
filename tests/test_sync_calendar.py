@@ -10,6 +10,21 @@ import sync_calendar as sc  # noqa: E402
 ICS = (Path(__file__).parent / "fixtures" / "sample.ics").read_bytes()
 
 
+class BuildFeed(unittest.TestCase):
+    def test_feed_skips_cancelled_and_uses_prague_time(self):
+        site = {"updated": "2027-01-01T10:00:00+01:00",
+                "info": {"time": "18:30–20:30", "place": "Wenzigova 20"},
+                "program": {"2027-01-05": {"mode": "hudebnik", "who": "Dan", "host": "Anna", "note": ""},
+                            "2027-01-12": {"mode": "zruseno", "who": "", "host": "", "note": ""},
+                            "2027-06-29": {"mode": "", "who": "", "host": "", "note": ""}}}
+        out = sc.build_feed(site).decode()
+        self.assertEqual(out.count("BEGIN:VEVENT"), 2)
+        self.assertIn("DTSTART:20270105T173000Z", out)   # zima: UTC+1
+        self.assertIn("DTSTART:20270629T163000Z", out)   # léto: UTC+2
+        self.assertIn("Živá hudba: Dan", out)
+        self.assertNotIn("2027-01-12@", out)
+
+
 class BuildProgram(unittest.TestCase):
     def setUp(self):
         self.p = sc.build_program(ICS, dt.date(2027, 1, 5), dt.date(2027, 6, 29))

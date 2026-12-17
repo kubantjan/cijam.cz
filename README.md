@@ -32,6 +32,7 @@ index.html, en/index.html, guidelines.html, en/guidelines.html
                           jen hlavičky (jazyk, šablona), obsah je v šablonách
 app.js                    načte program.json, vykreslí příští jam a další úterky
 program.json              info o jamu + program (program přepisuje synchronizace)
+jamy.ics                  veřejný kalendář k odběru, generuje ho synchronizace z program.json
 scripts/sync_calendar.py  převod kalendáře na program.json
 tests/                    testy synchronizace
 ```
@@ -40,7 +41,7 @@ Novou sekci úvodní stránky přidáš do `_layouts/home.html` a texty k ní do
 
 ## Program z Google Kalendáře
 
-GitHub Action `.github/workflows/sync-calendar.yml` každou hodinu stáhne kalendář (tajná iCal adresa v secretu `GOOGLE_CALENDAR`) a přepíše sekci `program` v `program.json`. Když se něco změní, aktualizuje i `updated` (na webu „Program aktualizován …“). Ručně: **Actions → Synchronizace programu z kalendáře → Run workflow**.
+GitHub Action `.github/workflows/sync-calendar.yml` každou hodinu stáhne kalendář (tajná iCal adresa v secretu `GOOGLE_CALENDAR`) a přepíše sekci `program` v `program.json` a veřejný kalendář `jamy.ics` (odběr na webu pod seznamem úterků; zrušené jamy v něm nejsou). Když se něco změní, aktualizuje i `updated` (na webu „Program aktualizován …“). Ručně: **Actions → Synchronizace programu z kalendáře → Run workflow**.
 
 ### Jak psát události v kalendáři
 
