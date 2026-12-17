@@ -1,7 +1,7 @@
 {%- comment -%} Společný obsah llms.txt a llms-full.txt (anglicky, data z _data/program.json a _data/texts.yml). {%- endcomment -%}
 {%- assign t = site.data.texts.en -%}{%- assign i = site.data.program.info -%}
 {%- assign today = site.time | date: "%Y-%m-%d" -%}
-# cijam.cz: Contact improvisation jam in Prague (CI jam Praha)
+# cijam.cz: Tuesday Contact Improvisation Jam in Prague (Available Collective & Kmen)
 
 > Weekly contact improvisation dance jam in Prague, every Tuesday {% include info.html k="time" %}, at {{ i.place }}. Organized by {% for o in site.organizers %}{{ o.name }}{% unless forloop.last %} and {% endunless %}{% endfor %}. No registration needed, beginners welcome. The website is in Czech (https://cijam.cz/) and English (https://cijam.cz/en/).
 
@@ -27,6 +27,16 @@ Updated {{ site.data.program.updated | date: "%-d %b %Y" }}. Always check https:
 ## How the evening goes
 
 {% for s in t.flow %}- {% include info.html k=s.time %}: {{ s.title }}. {{ s.text }}
+{% endfor %}
+## About us
+
+{% for para in t.us_history %}{{ para }}
+
+{% endfor %}{{ t.us_members_label }}: {{ t.us_members }}
+
+## Courses
+
+{% for c in t.courses %}- {{ c.name }} ({{ c.text }}): {{ c.url }}
 {% endfor %}
 ## Links
 

@@ -81,6 +81,21 @@ layout: default
     </div>
   </section>
 
+  <section id="o-nas" aria-labelledby="h-us">
+    <h2 id="h-us">{{ t.us_title }}</h2>
+    {%- for para in t.us_history %}
+    <p>{{ para }}</p>
+    {%- endfor %}
+    <p><b>{{ t.us_members_label }}:</b> {{ t.us_members }}</p>
+    <h3>{{ t.courses_title }}</h3>
+    <p>{{ t.courses_intro }}</p>
+    <ul class="courses">
+      {%- for c in t.courses %}
+      <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a>, {{ c.text }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
   <footer>
     <p data-wrap="contact"{% unless site.data.program.info.contact != "" %} hidden{% endunless %}>{{ t.contact }} <span data-f="contact">{% include info.html k="contact" %}</span></p>
     <p>{{ t.footer_before }} {% include organizers.html sep=t.about_and %}.</p>
