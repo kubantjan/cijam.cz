@@ -27,7 +27,7 @@
   /* mezery: 8px škála */
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s10:80px;
   --section:var(--s10);
-  --measure:65ch;
+  --measure:54rem; /* šířka obsahu sekcí; na mobilu je obsah přes celou šířku */
   --container:1080px;
 
   /* tvary */
@@ -147,7 +147,7 @@ section{display:flex;flex-direction:column;gap:var(--s3)}
 .wk-t{font-size:var(--fs-sm)}
 .wk-n{font-size:var(--fs-sm);color:var(--muted)}
 .wk.s-off .wk-date{text-decoration:line-through;color:var(--muted)}
-.wk-body{display:flex;flex-direction:column;gap:var(--s1);padding:0 0 var(--s3) calc(4.5rem + var(--s2));max-width:calc(var(--measure) + 5rem)}
+.wk-body{display:flex;flex-direction:column;gap:var(--s1);padding:0 0 var(--s3) calc(4.5rem + var(--s2))}
 .wk-body p{margin:0}
 .wk-full{font-weight:600}
 .wk-body .mode-line .chip{font-size:var(--fs-sm)}
@@ -162,7 +162,7 @@ section{display:flex;flex-direction:column;gap:var(--s3)}
 .legend b{color:var(--text);font-weight:600}
 
 /* o jamu: definiční seznam ve dvou sloupcích */
-.facts{display:grid;grid-template-columns:1fr;border-top:var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s6);border-top:var(--rule)}
 .fact{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:var(--s2);padding:var(--s2) 0;border-bottom:var(--rule)}
 .fact-k{color:var(--muted)}
 .fact-v{color:var(--muted)}
@@ -176,7 +176,7 @@ section{display:flex;flex-direction:column;gap:var(--s3)}
 .flow .bd p{color:var(--muted)}
 
 /* jdeš poprvé */
-.cols{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s6)}
 .cols > div{display:flex;flex-direction:column;gap:var(--s1)}
 .cols ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:var(--s1);color:var(--muted)}
 
@@ -217,6 +217,7 @@ footer{color:var(--muted);font-size:var(--fs-sm);border-top:var(--rule);padding-
 @media (max-width:720px){
   :root{--section:var(--s8);--fs-xl:2.25rem}
   .hero-in{grid-template-columns:1fr;padding:var(--s3) var(--s2) var(--s6);gap:var(--s3)}
+  .facts,.cols{grid-template-columns:1fr}
   .hero-img{order:-1}
   .hero-img img{aspect-ratio:3/2}
   .wrap{padding-left:var(--s2);padding-right:var(--s2)}
