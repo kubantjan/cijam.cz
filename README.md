@@ -22,7 +22,7 @@ Program na jednotlivá úterý se každou hodinu automaticky stáhne z kalendá�
 ### Jednorázové nastavení napojení
 
 1. Google Kalendář → Nastavení kalendáře **Úterní CI Jams** → *Integrace kalendáře* → zkopíruj **Tajnou adresu ve formátu iCal**. Kalendář tím nemusí být veřejný.
-2. GitHub repozitář → **Settings → Secrets and variables → Actions → New repository secret**, název `CAL_ICS_URL`, hodnota = ta adresa.
+2. GitHub repozitář → **Settings → Secrets and variables → Actions → New repository secret**, název `GOOGLE_CALENDAR`, hodnota = ta adresa.
 3. **Settings → Actions → General → Workflow permissions**: „Read and write permissions“.
 4. V **Actions** spusť workflow ručně a zkontroluj, že `program.json` je správně.
 

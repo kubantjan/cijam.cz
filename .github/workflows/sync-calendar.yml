@@ -23,7 +23,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - name: Stáhnout kalendář a přepsat program.json
         env:
-          CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
+          CAL_ICS_URL: ${{ secrets.GOOGLE_CALENDAR }}
         run: python scripts/sync_calendar.py
       - name: Uložit změny
         run: |
