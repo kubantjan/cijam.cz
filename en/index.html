@@ -4,58 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CI jam Prague · contact improvisation every Tuesday</title>
-<meta name="description" content="Contact improvisation jam in Prague every Tuesday. Program for the coming weeks: silent jam, live music or playlist. What to expect and jam guidelines.">
+<meta name="description" content="Contact improvisation jam in Prague every Tuesday 18:30–20:30, Wenzigova 1982/20. Next jam, upcoming program, what to expect and guidelines.">
+<meta name="theme-color" content="#1d2420">
 <meta property="og:title" content="CI jam Prague · every Tuesday">
-<meta property="og:description" content="Contact improvisation jam in Prague every Tuesday. Program, what to expect and guidelines.">
+<meta property="og:description" content="Contact improvisation jam in Prague every Tuesday 18:30–20:30, Wenzigova 1982/20. Next jam, upcoming program, what to expect and guidelines.">
 <meta property="og:url" content="https://cijam.cz/en/">
+<meta property="og:image" content="https://cijam.cz/img/jam.jpg">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="cs" href="https://cijam.cz/">
 <link rel="alternate" hreflang="en" href="https://cijam.cz/en/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../img/jam.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../style.css">
 <script src="../app.js" defer></script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="./">cijam<span>.cz</span></a>
-  <nav class="lang" aria-label="Jazyk / Language"><a href="../" hreflang="cs" lang="cs">CZ</a><a href="./" aria-current="page" lang="en">EN</a></nav>
+  <nav class="lang" aria-label="Jazyk / Language"><a href="../" lang="cs">CZ</a><a aria-current="page" href="./" lang="en">EN</a></nav>
 </div></div>
-<div id="site" class="wrap">
-  <header>
-    <span class="eyebrow">Contact improvisation · every Tuesday · Prague</span>
+
+<header class="hero">
+  <picture class="hero-img">
+    <source srcset="../img/jam.webp" type="image/webp">
+    <img src="../img/jam.jpg" alt="" width="1200" height="628">
+  </picture>
+  <div class="hero-in">
+    <p class="eyebrow">Contact improvisation · every Tuesday · Prague</p>
     <h1>Contact improvisation jam</h1>
-    <p class="lede">We are happy to invite you to regular dance jams of contact improvisation with Available Collective and guests. A place where we can get inspired together and practice contact improvisation: search for your own free dance or dance with a partner, joint movement, center of gravity and movement possibilities in physical dialogue.</p>
-    <p>We start and finish together in a circle, with a short guided introduction at the beginning to get “into the body”. Below you can see for every Tuesday whether it will be silent, live music or a playlist.</p>
-    <div class="facts">
-      <span>When: <b>every Tuesday</b> <b data-f="time"></b><span data-wrap="season">, <span data-f="season"></span></span></span>
-      <span data-wrap="place">Where: <b data-f="place"></b></span>
-      <span data-wrap="price">Contribution for rent, organization, music and hosting: <b data-f="price"></b></span>
-      <span data-wrap="hosts">Led by: <b data-f="hosts"></b></span>
-      <span><b>No registration needed, just come on time.</b></span>
-    </div>
-    <nav class="toc" aria-label="On this page">
-      <a href="#program">Program</a>
-      <a href="#evening">How the evening goes</a>
-      <a href="#guidelines">Guidelines</a>
-      <a href="#first-time">First time?</a>
-    </nav>
-  </header>
+    <div id="next" class="next" aria-live="polite"><p class="sub">Loading the program…</p></div>
+  </div>
+</header>
 
-  <section aria-labelledby="h-next">
-    <span class="eyebrow" id="h-next">Next jam</span>
-    <div id="next-jam" class="next"><p class="desc">Loading the program…</p></div>
-  </section>
-
+<main id="site" class="wrap">
   <section id="program" aria-labelledby="h-weeks">
     <h2 id="h-weeks">Upcoming Tuesdays</h2>
     <ul id="weeks" class="weeks"></ul>
-    <div class="legend">
-      <div><span class="chip m-silent"><i></i>Silent jam</span><p>No music. You hear breath, steps and the floor. Good for listening to your partner and subtle work with weight.</p></div>
-      <div><span class="chip m-hudebnik"><i></i>Live music</span><p>A musician plays in the room and responds to the dance. Dance and music influence each other.</p></div>
-      <div><span class="chip m-playlist"><i></i>Playlist</span><p>We play prepared music, often with moments of silence between tracks.</p></div>
+    <p class="legend"><span class="lg"><span class="chip m-silent"><i></i></span><b>Silent jam</b> no music</span><span class="lg"><span class="chip m-hudebnik"><i></i></span><b>Live music</b> a musician plays in the room</span><span class="lg"><span class="chip m-playlist"><i></i></span><b>Playlist</b> prepared music</span></p>
+  </section>
+
+  <section id="o-jamu" aria-labelledby="h-about">
+    <h2 id="h-about">About the jam</h2>
+    <p class="lede">We are happy to invite you to regular dance jams of contact improvisation with Available Collective and guests. A place where we can get inspired together and practice contact improvisation: search for your own free dance or dance with a partner, joint movement, center of gravity and movement possibilities in physical dialogue.</p>
+    <div class="facts">
+      <div class="fact"><span class="fact-k">When</span><span class="fact-v"><b>every Tuesday <span data-f="time"></span></b><span data-wrap="season"><br><span data-f="season"></span></span></span></div>
+      <div class="fact"><span class="fact-k">Where</span><span class="fact-v"><b data-f="place"></b><br><a data-map target="_blank" rel="noopener">Map</a></span></div>
+      <div class="fact"><span class="fact-k">Contribution</span><span class="fact-v"><b data-f="price"></b><br>for rent, organization, music and hosting</span></div>
+      <div class="fact"><span class="fact-k">Registration</span><span class="fact-v"><b>Not needed</b><br>just come on time</span></div>
+      <div class="fact"><span class="fact-k">Led by</span><span class="fact-v"><span data-f="hosts"></span></span></div>
     </div>
   </section>
 
@@ -92,10 +91,11 @@
   </section>
 
   <footer>
-    <p data-wrap="contact">Contact the organizers: <span data-f="contact"></span></p>
+    <p data-wrap="contact">Contact: <span data-f="contact"></span></p>
     <p>Organized by Available Collective and guests.</p>
+    <p id="updated" hidden></p>
   </footer>
-</div>
+</main>
 <noscript><p style="text-align:center">Enable JavaScript to see the program.</p></noscript>
 </body>
 </html>

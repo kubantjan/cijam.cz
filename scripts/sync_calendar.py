@@ -146,7 +146,9 @@ def main():
             continue  # jiná (nezrušená) událost téhož dne má přednost
         program[key] = e
 
-    site["program"] = program
+    if site.get("program") != program:
+        site["program"] = program
+        site["updated"] = dt.datetime.now(TZ).isoformat(timespec="seconds")
     out = json.dumps(site, ensure_ascii=False, indent=2)
     out = re.sub(r"\{\s+(\"mode\": [^\n]*),\s+(\"who\": [^\n]*),\s+(\"host\": [^\n]*),\s+(\"note\": [^\n]*)\s+\}",
                  r"{ \1, \2, \3, \4 }", out)

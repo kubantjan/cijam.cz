@@ -1,5 +1,5 @@
-/* Načte program.json a vykreslí nejbližší jam a další úterky.
-   Program se upravuje jen v program.json, tento soubor není potřeba měnit. */
+/* Načte program.json a vykreslí příští jam (hero) a další úterky.
+   Program se upravuje v Google Kalendáři (synchronizace do program.json), tento soubor není potřeba měnit. */
 (function () {
   var LANG = document.documentElement.lang === 'en' ? 'en' : 'cs';
   var BASE = document.documentElement.getAttribute('data-base') || '';
@@ -9,17 +9,24 @@
         silent: { label: 'Silent jam', desc: 'Bez hudby. Jen dech, kroky a podlaha.' },
         hudebnik: { label: 'Živá hudba', desc: 'V sále hraje hudebník a reaguje na tanec.' },
         playlist: { label: 'Playlist', desc: 'Pouštíme připravenou hudbu, mezi skladbami občas ticho.' },
-        zruseno: { label: 'Jam nebude', desc: 'Tento týden se nekoná.' },
-        nic: { label: 'Upřesníme', desc: 'Program na tento týden ještě doplníme.' }
+        zruseno: { label: 'Nekoná se', desc: 'Tento týden jam nebude.' },
+        nic: { label: 'Hudbu upřesníme', desc: 'Jestli bude ticho, živá hudba nebo playlist, doplníme.' }
       },
       days: ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'],
       months: ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'],
-      today: 'Dnes, ', tuesday: 'Úterý ', starting: 'Začínáme',
-      plays: 'Hraje ', djs: 'Pouští ', hosts: 'Hostuje ', hostsShort: 'hostuje ',
+      next: 'Příští jam', today: 'Dnes', tuesday: 'Úterý',
+      on: 'Koná se', off: 'Nekoná se', tbd: 'Upřesníme',
+      now: 'Právě probíhá', tonight: 'Dnes večer', tomorrow: 'Zítra',
+      inDays: function (n) { return 'Za ' + n + ' ' + (n < 5 ? 'dny' : 'dní'); },
+      plays: 'Hraje ', djs: 'Pouští ', hosts: 'Hostuje ',
+      addCal: 'Přidat do kalendáře', map: 'Jak se tam dostat',
       over: 'Sezóna skončila', overDesc: 'Další termíny tu oznámíme, jakmile je budeme znát.',
+      updated: 'Program aktualizován ',
       fail: 'Program se teď nepodařilo načíst. Zkus stránku obnovit.',
-      date: function (d, withYear) { return d.getDate() + '. ' + this.months[d.getMonth()] + (withYear ? ' ' + d.getFullYear() : ''); },
+      calTitle: 'Jam kontaktní improvizace',
+      date: function (d, y) { return d.getDate() + '. ' + this.months[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); },
       short: function (d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '.'; },
+      stamp: function (d) { return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear(); },
       season: function (st, end) { return 'od ' + this.date(st, st.getFullYear() !== end.getFullYear()) + ' do ' + this.date(end, true); }
     },
     en: {
@@ -27,22 +34,29 @@
         silent: { label: 'Silent jam', desc: 'No music. Just breath, steps and the floor.' },
         hudebnik: { label: 'Live music', desc: 'A musician plays in the room and responds to the dance.' },
         playlist: { label: 'Playlist', desc: 'Prepared music, with occasional moments of silence.' },
-        zruseno: { label: 'No jam', desc: 'There is no jam this week.' },
-        nic: { label: 'To be announced', desc: 'We will add the details for this week soon.' }
+        zruseno: { label: 'Cancelled', desc: 'There is no jam this week.' },
+        nic: { label: 'Music to be announced', desc: 'Silent, live music or playlist: we will add it soon.' }
       },
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-      today: 'Today, ', tuesday: 'Tuesday ', starting: 'First jam',
-      plays: 'Played by ', djs: 'Music by ', hosts: 'Hosted by ', hostsShort: 'hosted by ',
+      next: 'Next jam', today: 'Today', tuesday: 'Tuesday',
+      on: 'Happening', off: 'Cancelled', tbd: 'To be confirmed',
+      now: 'Happening now', tonight: 'Tonight', tomorrow: 'Tomorrow',
+      inDays: function (n) { return 'In ' + n + ' days'; },
+      plays: 'Played by ', djs: 'Music by ', hosts: 'Hosted by ',
+      addCal: 'Add to calendar', map: 'How to get there',
       over: 'The season is over', overDesc: 'We will announce new dates here as soon as we know them.',
+      updated: 'Program updated ',
       fail: 'The program could not be loaded. Please refresh the page.',
-      date: function (d, withYear) { return d.getDate() + ' ' + this.months[d.getMonth()] + (withYear ? ' ' + d.getFullYear() : ''); },
+      calTitle: 'Contact improvisation jam',
+      date: function (d, y) { return d.getDate() + ' ' + this.months[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''); },
       short: function (d) { return d.getDate() + ' ' + this.months[d.getMonth()].slice(0, 3); },
+      stamp: function (d) { return d.getDate() + ' ' + this.months[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); },
       season: function (st, end) { return 'from ' + this.date(st, st.getFullYear() !== end.getFullYear()) + ' to ' + this.date(end, true); }
     }
   }[LANG];
   var MODES = T.modes;
-  var WEEKS = 9;
+  var WEEKS = 7;
   var DATA;
 
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -57,16 +71,21 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  function info(k) { return ((LANG === 'en' && DATA.info_en && DATA.info_en[k]) || DATA.info[k] || '').trim(); }
+  function times() {
+    var m = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(DATA.info.time || '');
+    return m ? [+m[1], +m[2], +m[3], +m[4]] : [18, 30, 20, 30];
+  }
+  function at(d, h, min) { var x = new Date(d); x.setHours(h, min, 0, 0); return x; }
 
-  /* Úterky od dneška (dnešní úterý se počítá až do 21:00), nejdřív od data startu. */
+  /* Úterky od dneška (dnešní se počítá do konce jamu), nejdřív od startu, nejpozději do konce sezóny. */
   function tuesdays(n) {
-    var now = new Date(), d = new Date(now);
+    var now = new Date(), t = times(), d = new Date(now);
     d.setHours(12, 0, 0, 0);
-    if (now.getDay() === 2 && now.getHours() >= 21) d.setDate(d.getDate() + 1);
-    var st = parse(DATA.info.start);
+    if (now.getDay() === 2 && now >= at(now, t[2], t[3])) d.setDate(d.getDate() + 1);
+    var st = parse(DATA.info.start), end = parse(DATA.info.end), out = [];
     if (st && d < st) d = new Date(st);
     while (d.getDay() !== 2) d.setDate(d.getDate() + 1);
-    var end = parse(DATA.info.end), out = [];
     for (var i = 0; i < n; i++) {
       if (end && d > end) break;
       out.push(new Date(d)); d.setDate(d.getDate() + 7);
@@ -74,17 +93,27 @@
     return out;
   }
   function entry(d) {
-    var e = (DATA.program || {})[iso(d)] || {};
-    var mode = MODES[e.mode] ? e.mode : 'nic';
-    var host = e.host || '';
+    var e = DATA.program[iso(d)];
+    var host = (e && e.host) || '';
     if (LANG === 'en') host = host.replace(/ a /g, ' & ');
-    return { mode: mode, who: e.who || '', host: host, note: e.note || '' };
+    return {
+      exists: !!e,
+      mode: e && MODES[e.mode] ? e.mode : 'nic',
+      who: (e && e.who) || '', host: host, note: (e && e.note) || ''
+    };
   }
+  function status(e) { return e.mode === 'zruseno' ? 'off' : e.exists ? 'on' : 'tbd'; }
   function chip(m) {
     var c = el('span', 'chip m-' + m);
     c.appendChild(el('i'));
     c.appendChild(document.createTextNode(MODES[m].label));
     return c;
+  }
+  function badge(s) {
+    var b = el('span', 'badge b-' + s);
+    b.appendChild(el('i'));
+    b.appendChild(document.createTextNode(T[s]));
+    return b;
   }
   function whoText(e) {
     if (!e.who) return '';
@@ -92,78 +121,111 @@
     if (e.mode === 'playlist') return T.djs + e.who;
     return e.who;
   }
-
-  function season() {
-    var st = parse(DATA.info.start), end = parse(DATA.info.end);
-    if (!st || !end) return '';
-    return T.season(st, end);
+  function when(d) {
+    var now = new Date(), t = times(), s = at(d, t[0], t[1]), e = at(d, t[2], t[3]);
+    if (now >= s && now < e) return T.now;
+    if (iso(now) === iso(d)) return T.tonight;
+    var days = Math.round((at(d, 12, 0) - at(now, 12, 0)) / 864e5);
+    return days === 1 ? T.tomorrow : T.inDays(days);
   }
+  function gcal(d) {
+    var t = times();
+    function stamp(h, m) { return iso(d).replace(/-/g, '') + 'T' + pad(h) + pad(m) + '00'; }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(T.calTitle) +
+      '&dates=' + stamp(t[0], t[1]) + '/' + stamp(t[2], t[3]) + '&ctz=Europe/Prague' +
+      '&location=' + encodeURIComponent(DATA.info.place || '') +
+      '&details=' + encodeURIComponent(location.origin + location.pathname);
+  }
+  function mapUrl() { return 'https://mapy.cz/zakladni?q=' + encodeURIComponent(DATA.info.place || ''); }
 
   function renderInfo() {
-    DATA.info.season = season();
+    var st = parse(DATA.info.start), end = parse(DATA.info.end);
+    DATA.info.season = st && end ? T.season(st, end) : '';
+    if (DATA.info_en) DATA.info_en.season = DATA.info.season;
     document.querySelectorAll('[data-f]').forEach(function (n) {
-      var k = n.getAttribute('data-f'), v = ((LANG === 'en' && DATA.info_en && DATA.info_en[k]) || DATA.info[k] || '').trim();
-      if (!v) {
-        if (k === 'name') return; // nechá výchozí nadpis
-        var w = n.closest('[data-wrap]');
-        if (w) w.hidden = true; else n.textContent = '';
-        return;
-      }
+      var k = n.getAttribute('data-f'), v = info(k);
+      if (!v) { var w = n.closest('[data-wrap]'); if (w) w.hidden = true; return; }
       if (k === 'contact' && /^[^@\s]+@[^@\s]+$/.test(v)) {
         n.textContent = '';
         var a = el('a', null, v); a.href = 'mailto:' + v; n.appendChild(a);
-      } else {
-        n.textContent = v;
-      }
+      } else n.textContent = v;
     });
+    document.querySelectorAll('[data-map]').forEach(function (a) { a.href = mapUrl(); });
+    var up = document.getElementById('updated');
+    var ud = DATA.updated && new Date(DATA.updated);
+    if (up && ud && !isNaN(ud)) { up.textContent = T.updated + T.stamp(ud); up.hidden = false; }
   }
 
-  function renderProgram() {
-    var list = tuesdays(WEEKS), now = new Date();
-    var box = document.getElementById('next-jam');
+  function renderNext(list) {
+    var box = document.getElementById('next');
     box.textContent = '';
     if (!list.length) {
-      box.appendChild(el('div', 'date', T.over));
-      box.appendChild(el('p', 'desc', T.overDesc));
-      document.getElementById('weeks').textContent = '';
+      box.appendChild(el('span', 'kicker', T.next));
+      box.appendChild(el('div', 'big', T.over));
+      box.appendChild(el('p', 'sub', T.overDesc));
       return;
     }
-    var first = list[0], e = entry(first);
-    box.appendChild(el('div', 'floor m-' + e.mode));
-    var st = parse(DATA.info.start);
-    if (st && iso(first) === iso(st) && now < st) box.appendChild(el('span', 'eyebrow', T.starting));
-    var label = (iso(now) === iso(first) ? T.today : T.tuesday) + T.date(first, first.getFullYear() !== now.getFullYear());
-    box.appendChild(el('div', 'date', label));
-    var ml = el('div', 'mode-line');
-    ml.appendChild(chip(e.mode));
-    if (whoText(e)) ml.appendChild(el('span', 'who', whoText(e)));
-    box.appendChild(ml);
-    if (e.host && e.mode !== 'zruseno') box.appendChild(el('p', 'host', T.hosts + e.host));
-    box.appendChild(el('p', 'desc', MODES[e.mode].desc));
+    var d = list[0], e = entry(d), s = status(e), now = new Date();
+    box.className = 'next s-' + s;
+    var top = el('div', 'next-top');
+    top.appendChild(el('span', 'kicker', T.next));
+    top.appendChild(badge(s));
+    box.appendChild(top);
+    var big = el('div', 'big');
+    big.appendChild(el('span', 'day', iso(now) === iso(d) ? T.today : T.tuesday));
+    big.appendChild(document.createTextNode(T.date(d, d.getFullYear() !== now.getFullYear())));
+    box.appendChild(big);
+    var line = el('p', 'sub');
+    line.appendChild(el('b', 'count', when(d)));
+    line.appendChild(document.createTextNode(' · ' + (DATA.info.time || '') + ' · ' + (DATA.info.place || '')));
+    box.appendChild(line);
+    if (s !== 'off') {
+      var ml = el('div', 'mode-line');
+      ml.appendChild(chip(e.mode));
+      if (whoText(e)) ml.appendChild(el('span', 'who', whoText(e)));
+      if (e.host) ml.appendChild(el('span', 'who', T.hosts + e.host));
+      box.appendChild(ml);
+    }
     if (e.note) box.appendChild(el('p', 'note', e.note));
+    if (s !== 'off') {
+      var act = el('div', 'actions');
+      var a1 = el('a', 'btn primary', T.addCal); a1.href = gcal(d); a1.target = '_blank'; a1.rel = 'noopener';
+      var a2 = el('a', 'btn ghost', T.map); a2.href = mapUrl(); a2.target = '_blank'; a2.rel = 'noopener';
+      act.appendChild(a1); act.appendChild(a2);
+      box.appendChild(act);
+    }
+  }
 
+  function renderWeeks(list) {
     var ul = document.getElementById('weeks');
     ul.textContent = '';
     list.slice(1).forEach(function (d) {
-      var e = entry(d), li = el('li', e.mode === 'zruseno' ? 'cancel' : '');
-      var dd = el('div', 'd', T.short(d));
-      dd.appendChild(el('small', null, T.days[d.getDay()]));
-      var r = el('div', 'r');
-      r.appendChild(chip(e.mode));
-      if (whoText(e)) r.appendChild(el('span', 't', whoText(e)));
-      if (e.host && e.mode !== 'zruseno') r.appendChild(el('span', 'h', T.hostsShort + e.host));
-      if (e.note) r.appendChild(el('span', 'n', e.note));
-      li.appendChild(dd); li.appendChild(r); ul.appendChild(li);
+      var e = entry(d), s = status(e), li = el('li', 'wk s-' + s);
+      var head = el('div', 'wk-head');
+      var dd = el('div', 'wk-date', T.short(d));
+      head.appendChild(dd);
+      head.appendChild(badge(s));
+      li.appendChild(head);
+      if (s !== 'off') {
+        if (e.mode !== 'nic') li.appendChild(chip(e.mode));
+        if (whoText(e)) li.appendChild(el('span', 'wk-t', whoText(e)));
+        if (e.host) li.appendChild(el('span', 'wk-t', T.hosts + e.host));
+      }
+      if (e.note) li.appendChild(el('span', 'wk-n', e.note));
+      ul.appendChild(li);
     });
+    document.getElementById('program').hidden = list.length < 2;
   }
 
   fetch(BASE + 'program.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       DATA = d; DATA.info = DATA.info || {}; DATA.program = DATA.program || {};
-      renderInfo(); renderProgram();
+      renderInfo();
+      var list = tuesdays(WEEKS);
+      renderNext(list); renderWeeks(list);
     })
     .catch(function () {
-      document.getElementById('next-jam').innerHTML = '<p class="desc">' + T.fail + '</p>';
+      document.getElementById('next').innerHTML = '<p class="sub">' + T.fail + '</p>';
     });
 })();

@@ -4,58 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CI jam Praha · kontaktní improvizace každé úterý</title>
-<meta name="description" content="Jam kontaktní improvizace v Praze každé úterý. Program na další týdny: silent jam, živá hudba nebo playlist. Co čekat a guidelines jamu.">
+<meta name="description" content="Jam kontaktní improvizace v Praze každé úterý 18:30–20:30, Wenzigova 1982/20. Příští jam, program na další týdny, co čekat a guidelines.">
+<meta name="theme-color" content="#1d2420">
 <meta property="og:title" content="CI jam Praha · každé úterý">
-<meta property="og:description" content="Jam kontaktní improvizace v Praze každé úterý. Program, co čekat a guidelines.">
+<meta property="og:description" content="Jam kontaktní improvizace v Praze každé úterý 18:30–20:30, Wenzigova 1982/20. Příští jam, program na další týdny, co čekat a guidelines.">
 <meta property="og:url" content="https://cijam.cz/">
+<meta property="og:image" content="https://cijam.cz/img/jam.jpg">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="cs" href="https://cijam.cz/">
 <link rel="alternate" hreflang="en" href="https://cijam.cz/en/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/jam.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="./">cijam<span>.cz</span></a>
-  <nav class="lang" aria-label="Jazyk / Language"><a href="./" aria-current="page" lang="cs">CZ</a><a href="en/" hreflang="en" lang="en">EN</a></nav>
+  <nav class="lang" aria-label="Jazyk / Language"><a aria-current="page" href="./" lang="cs">CZ</a><a href="en/" lang="en">EN</a></nav>
 </div></div>
-<div id="site" class="wrap">
-  <header>
-    <span class="eyebrow">Kontaktní improvizace · každé úterý · Praha</span>
-    <h1 data-f="name">Jam kontaktní improvizace</h1>
-    <p class="lede">S radostí zveme na pravidelný taneční jam kontaktní improvizace s Available Collectivem a hosty. Jam je místo, kde se můžeme společně inspirovat a praktikovat kontaktní improvizaci. Hledat vlastní svobodný tanec či tanec s partnerem, společný pohyb, těžiště a pohybové možnosti ve fyzickém dialogu.</p>
-    <p>Začínáme a končíme společně v kruhu, na začátku je krátký vedený úvod, abychom se pomalu dostali „do těla“. Níže najdeš na každé úterý, jestli bude ticho, živá hudba, nebo playlist.</p>
-    <div class="facts">
-      <span>Kdy: <b>každé úterý</b> <b data-f="time"></b><span data-wrap="season">, <span data-f="season"></span></span></span>
-      <span data-wrap="place">Kde: <b data-f="place"></b></span>
-      <span data-wrap="price">Příspěvek na prostor, organizaci, hudbu a hostování: <b data-f="price"></b></span>
-      <span data-wrap="hosts">Vedou: <b data-f="hosts"></b></span>
-      <span><b>Bez registrace, stačí přijít.</b></span>
-    </div>
-    <nav class="toc" aria-label="Na stránce">
-      <a href="#program">Program</a>
-      <a href="#prubeh">Jak večer probíhá</a>
-      <a href="guidelines.html">Guidelines</a>
-      <a href="#poprve">Jdeš poprvé?</a>
-    </nav>
-  </header>
 
-  <section aria-labelledby="h-next">
-    <span class="eyebrow" id="h-next">Nejbližší jam</span>
-    <div id="next-jam" class="next"><p class="desc">Načítám program…</p></div>
+<header class="hero">
+  <picture class="hero-img">
+    <source srcset="img/jam.webp" type="image/webp">
+    <img src="img/jam.jpg" alt="" width="1200" height="628">
+  </picture>
+  <div class="hero-in">
+    <p class="eyebrow">Kontaktní improvizace · každé úterý · Praha</p>
+    <h1>Jam kontaktní improvizace</h1>
+    <div id="next" class="next" aria-live="polite"><p class="sub">Načítám program…</p></div>
+  </div>
+</header>
+
+<main id="site" class="wrap">
+  <section id="program" aria-labelledby="h-weeks">
+    <h2 id="h-weeks">Další úterky</h2>
+    <ul id="weeks" class="weeks"></ul>
+    <p class="legend"><span class="lg"><span class="chip m-silent"><i></i></span><b>Silent jam</b> bez hudby</span><span class="lg"><span class="chip m-hudebnik"><i></i></span><b>Živá hudba</b> hraje hudebník v sále</span><span class="lg"><span class="chip m-playlist"><i></i></span><b>Playlist</b> připravená hudba</span></p>
   </section>
 
-  <section id="program" aria-labelledby="h-weeks">
-    <h2 id="h-weeks">Program na další úterý</h2>
-    <ul id="weeks" class="weeks"></ul>
-    <div class="legend">
-      <div><span class="chip m-silent"><i></i>Silent jam</span><p>Bez hudby. Slyšíš dech, kroky a podlahu. Dobré pro poslouchání partnera a jemnou práci s vahou.</p></div>
-      <div><span class="chip m-hudebnik"><i></i>Živá hudba</span><p>Hraje hudebník přímo v sále a reaguje na tanec. Tanec a hudba se navzájem ovlivňují.</p></div>
-      <div><span class="chip m-playlist"><i></i>Playlist</span><p>Pouštíme připravenou hudbu. Mezi skladbami bývají i chvíle ticha.</p></div>
+  <section id="o-jamu" aria-labelledby="h-about">
+    <h2 id="h-about">O jamu</h2>
+    <p class="lede">S radostí zveme na pravidelný taneční jam kontaktní improvizace s Available Collectivem a hosty. Jam je místo, kde se můžeme společně inspirovat a praktikovat kontaktní improvizaci. Hledat vlastní svobodný tanec či tanec s partnerem, společný pohyb, těžiště a pohybové možnosti ve fyzickém dialogu.</p>
+    <div class="facts">
+      <div class="fact"><span class="fact-k">Kdy</span><span class="fact-v"><b>každé úterý <span data-f="time"></span></b><span data-wrap="season"><br><span data-f="season"></span></span></span></div>
+      <div class="fact"><span class="fact-k">Kde</span><span class="fact-v"><b data-f="place"></b><br><a data-map target="_blank" rel="noopener">Mapa</a></span></div>
+      <div class="fact"><span class="fact-k">Příspěvek</span><span class="fact-v"><b data-f="price"></b><br>na prostor, organizaci, hudbu a hostování</span></div>
+      <div class="fact"><span class="fact-k">Registrace</span><span class="fact-v"><b>Není potřeba</b><br>stačí přijít včas</span></div>
+      <div class="fact"><span class="fact-k">Vedou</span><span class="fact-v"><span data-f="hosts"></span></span></div>
     </div>
   </section>
 
@@ -92,10 +91,11 @@
   </section>
 
   <footer>
-    <p data-wrap="contact">Kontakt na organizátory: <span data-f="contact"></span></p>
+    <p data-wrap="contact">Kontakt: <span data-f="contact"></span></p>
     <p>Pořádá Available Collective a hosté.</p>
+    <p id="updated" hidden></p>
   </footer>
-</div>
+</main>
 <noscript><p style="text-align:center">Program se zobrazí po zapnutí JavaScriptu.</p></noscript>
 </body>
 </html>
