@@ -3,14 +3,16 @@ layout: default
 ---
 {%- assign t = site.data.texts[page.lang] -%}
 <header class="hero">
-  <picture class="hero-img">
-    <source srcset="/img/jam.webp" type="image/webp">
-    <img src="/img/jam.jpg" alt="" width="1200" height="628" fetchpriority="high">
-  </picture>
   <div class="hero-in">
-    <p class="eyebrow">{{ t.eyebrow }}</p>
-    <h1>{{ t.h1 }}</h1>
-    <div id="next" class="next" aria-live="polite"><p class="sub">{{ t.loading }}</p></div>
+    <div class="hero-text">
+      <p class="eyebrow">{{ t.eyebrow }}</p>
+      <h1>{{ t.h1 }}</h1>
+      <div id="next" class="next" aria-live="polite"><p class="sub">{{ t.loading }}</p></div>
+    </div>
+    <picture class="hero-img">
+      <source srcset="/img/jam.webp" type="image/webp">
+      <img src="/img/jam.jpg" alt="" width="1200" height="628" fetchpriority="high">
+    </picture>
   </div>
 </header>
 
