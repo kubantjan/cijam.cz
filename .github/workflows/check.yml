@@ -1,0 +1,30 @@
+name: Kontrola
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Testy synchronizace kalendáře
+        run: python -m unittest discover tests
+      - name: program.json je platný JSON
+        run: python -m json.tool program.json > /dev/null
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: gem install jekyll -v 3.10.0 && gem install kramdown-parser-gfm
+      - name: Sestavit web (Jekyll, stejně jako GitHub Pages)
+        run: jekyll build --strict_front_matter

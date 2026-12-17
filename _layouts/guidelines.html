@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign t = site.data.texts[page.lang] -%}
+<div class="wrap">
+  <header class="page-head">
+    <nav class="toc"><a href="{{ t.home }}">{{ t.back }}</a><a href="{{ t.guidelines_pdf }}">{{ t.download_pdf }}</a></nav>
+    <span class="eyebrow">{{ t.guidelines_page_eyebrow }}</span>
+    <h1>{{ t.guidelines_page_title }}</h1>
+  </header>
+  <article class="doc">
+{% include guidelines.html %}
+  </article>
+  <footer><p><a href="{{ t.home }}">cijam.cz</a></p></footer>
+</div>

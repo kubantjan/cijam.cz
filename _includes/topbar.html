@@ -1,0 +1,15 @@
+{%- assign t = site.data.texts[page.lang] -%}
+{%- comment -%} Na podstránkách vedou kotvy na úvodní stránku daného jazyka. {%- endcomment -%}
+{%- if page.layout == 'home' -%}{%- assign navbase = '' -%}{%- else -%}{%- assign navbase = t.home -%}{%- endif -%}
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="{{ t.home }}">cijam<span>.cz</span></a>
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"><span aria-hidden="true"></span><b>Menu</b></button>
+  <nav class="mainnav" id="mainnav" aria-label="{{ t.nav_label }}" onclick="if (event.target.tagName === 'A') this.previousElementSibling.setAttribute('aria-expanded', 'false')">
+    {%- for item in t.nav %}<a href="{{ navbase }}{{ item.href }}">{{ item.label }}</a>{% endfor -%}
+  </nav>
+  <nav class="lang" aria-label="Jazyk / Language">
+    {%- for code in site.data.languages -%}
+    <a href="{{ page.alternate[code] }}" lang="{{ code }}"{% if code == page.lang %} aria-current="page"{% endif %}>{{ code | upcase | replace: 'CS', 'CZ' }}</a>
+    {%- endfor -%}
+  </nav>
+</div></div>

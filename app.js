@@ -2,7 +2,6 @@
    Program se upravuje v Google Kalendáři (synchronizace do program.json), tento soubor není potřeba měnit. */
 (function () {
   var LANG = document.documentElement.lang === 'en' ? 'en' : 'cs';
-  var BASE = document.documentElement.getAttribute('data-base') || '';
   var T = {
     cs: {
       modes: {
@@ -217,7 +216,7 @@
     document.getElementById('program').hidden = list.length < 2;
   }
 
-  fetch(BASE + 'program.json', { cache: 'no-cache' })
+  fetch('/program.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       DATA = d; DATA.info = DATA.info || {}; DATA.program = DATA.program || {};

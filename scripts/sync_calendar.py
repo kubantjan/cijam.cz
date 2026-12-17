@@ -104,34 +104,23 @@ def is_private(ev):
     return str(ev.get("CLASS", "PUBLIC")).upper() in ("PRIVATE", "CONFIDENTIAL")
 
 
-def load_calendar(args):
-    if args.file:
-        data = Path(args.file).read_bytes()
-    else:
-        url = os.environ.get("CAL_ICS_URL", "").strip()
-        if not url:
-            sys.exit("Chybí CAL_ICS_URL (tajná adresa kalendáře ve formátu iCal).")
-        req = urllib.request.Request(url, headers={"User-Agent": "cijam-sync"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = r.read()
-    return icalendar.Calendar.from_ical(data)
+def fetch_calendar(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "cijam-sync"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--file", help="lokální .ics místo CAL_ICS_URL")
-    ap.add_argument("--today", help="RRRR-MM-DD, jen pro testy")
-    args = ap.parse_args()
-
-    site = json.loads(PROGRAM.read_text(encoding="utf-8"))
-    info = site.get("info", {})
-    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(TZ).date()
+def season(info, today):
+    """Rozsah dní, které synchronizujeme: od dneška (nejdřív od startu sezóny) do konce sezóny."""
     start = max(today, dt.date.fromisoformat(info["start"])) if info.get("start") else today
     end = dt.date.fromisoformat(info["end"]) if info.get("end") else today + dt.timedelta(days=200)
+    return start, end
 
-    cal = load_calendar(args)
+
+def build_program(ics_bytes, start, end):
+    """Z obsahu .ics vrátí {"RRRR-MM-DD": {mode, who, host, note}} pro dny start..end."""
+    cal = icalendar.Calendar.from_ical(ics_bytes)
     events = recurring_ical_events.of(cal).between(start, end + dt.timedelta(days=1))
-
     program = {}
     for ev in sorted(events, key=lambda e: str(e.get("DTSTART").dt)):
         if is_private(ev):
@@ -145,14 +134,40 @@ def main():
         if key in program and program[key]["mode"] != "zruseno" and e["mode"] == "zruseno":
             continue  # jiná (nezrušená) událost téhož dne má přednost
         program[key] = e
+    return dict(sorted(program.items()))
+
+
+def dump_site(site):
+    """JSON s jedním řádkem na každé úterý, aby se program.json dal snadno číst i upravovat ručně."""
+    out = json.dumps(site, ensure_ascii=False, indent=2)
+    out = re.sub(r"\{\s+(\"mode\": [^\n]*),\s+(\"who\": [^\n]*),\s+(\"host\": [^\n]*),\s+(\"note\": [^\n]*)\s+\}",
+                 r"{ \1, \2, \3, \4 }", out)
+    return out + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--file", help="lokální .ics místo CAL_ICS_URL")
+    ap.add_argument("--today", help="RRRR-MM-DD, jen pro testy")
+    args = ap.parse_args()
+
+    if args.file:
+        ics = Path(args.file).read_bytes()
+    else:
+        url = os.environ.get("CAL_ICS_URL", "").strip()
+        if not url:
+            sys.exit("Chybí CAL_ICS_URL (tajná adresa kalendáře ve formátu iCal).")
+        ics = fetch_calendar(url)
+
+    site = json.loads(PROGRAM.read_text(encoding="utf-8"))
+    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(TZ).date()
+    start, end = season(site.get("info", {}), today)
+    program = build_program(ics, start, end)
 
     if site.get("program") != program:
         site["program"] = program
         site["updated"] = dt.datetime.now(TZ).isoformat(timespec="seconds")
-    out = json.dumps(site, ensure_ascii=False, indent=2)
-    out = re.sub(r"\{\s+(\"mode\": [^\n]*),\s+(\"who\": [^\n]*),\s+(\"host\": [^\n]*),\s+(\"note\": [^\n]*)\s+\}",
-                 r"{ \1, \2, \3, \4 }", out)
-    PROGRAM.write_text(out + "\n", encoding="utf-8")
+    PROGRAM.write_text(dump_site(site), encoding="utf-8")
     print(f"program.json: {len(program)} termínů od {start} do {end}")
 
 

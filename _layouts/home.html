@@ -1,0 +1,72 @@
+---
+layout: default
+---
+{%- assign t = site.data.texts[page.lang] -%}
+<header class="hero">
+  <picture class="hero-img">
+    <source srcset="/img/jam.webp" type="image/webp">
+    <img src="/img/jam.jpg" alt="" width="1200" height="628" fetchpriority="high">
+  </picture>
+  <div class="hero-in">
+    <p class="eyebrow">{{ t.eyebrow }}</p>
+    <h1>{{ t.h1 }}</h1>
+    <div id="next" class="next" aria-live="polite"><p class="sub">{{ t.loading }}</p></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="program" aria-labelledby="h-weeks">
+    <h2 id="h-weeks">{{ t.program_title }}</h2>
+    <ul id="weeks" class="weeks"></ul>
+    <p class="legend">
+      {%- for l in t.legend %}<span class="lg"><span class="chip m-{{ l.mode }}"><i></i></span><b>{{ l.label }}</b> {{ l.text }}</span>{% endfor -%}
+    </p>
+  </section>
+
+  <section id="o-jamu" aria-labelledby="h-about">
+    <h2 id="h-about">{{ t.about_title }}</h2>
+    <p class="lede">{{ t.about_before }} {% include organizers.html sep=t.about_and %}{{ t.about_after }}</p>
+    {%- assign f = t.facts %}
+    <div class="facts">
+      <div class="fact"><span class="fact-k">{{ f.when }}</span><span class="fact-v"><b>{{ f.every_tuesday }} <span data-f="time"></span></b><span data-wrap="season"><br><span data-f="season"></span></span></span></div>
+      <div class="fact"><span class="fact-k">{{ f.where }}</span><span class="fact-v"><b data-f="place"></b><br><a data-map target="_blank" rel="noopener">{{ f.map }}</a></span></div>
+      <div class="fact"><span class="fact-k">{{ f.price }}</span><span class="fact-v"><b data-f="price"></b><br>{{ f.price_note }}</span></div>
+      <div class="fact"><span class="fact-k">{{ f.registration }}</span><span class="fact-v"><b>{{ f.registration_value }}</b><br>{{ f.registration_note }}</span></div>
+      <div class="fact"><span class="fact-k">{{ f.hosts }}</span><span class="fact-v"><span data-f="hosts"></span></span></div>
+      <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% include organizers.html sep="<br>" %}</b></span></div>
+    </div>
+  </section>
+
+  <section id="prubeh" aria-labelledby="h-flow">
+    <h2 id="h-flow">{{ t.flow_title }}</h2>
+    <ol class="flow">
+      {%- for s in t.flow %}
+      <li><span class="tm" data-f="{{ s.time }}"></span><div class="bd"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section id="guidelines" aria-labelledby="h-rules">
+    <h2 id="h-rules">{{ t.guidelines_title }}</h2>
+    <p>{{ t.guidelines_intro }} <a href="{{ t.guidelines_pdf }}">PDF</a>.</p>
+    <div class="doc guide">
+{% include guidelines.html demote=true %}
+    </div>
+  </section>
+
+  <section id="poprve" aria-labelledby="h-first">
+    <h2 id="h-first">{{ t.first_title }}</h2>
+    <div class="cols">
+      {%- for col in t.first %}
+      <div><h3>{{ col.title }}</h3><ul>{% for i in col.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <p data-wrap="contact">{{ t.contact }} <span data-f="contact"></span></p>
+    <p>{{ t.footer_before }} {% include organizers.html sep=t.about_and %}.</p>
+    <p id="updated" hidden></p>
+  </footer>
+</main>
+<noscript><p style="text-align:center">{{ t.noscript }}</p></noscript>

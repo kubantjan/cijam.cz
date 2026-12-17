@@ -1,0 +1,30 @@
+{%- assign t = site.data.texts[page.lang] -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ page.title | default: t.html_title }}</title>
+<meta name="description" content="{{ page.description | default: t.description }}">
+<meta name="theme-color" content="#1d2420">
+<meta property="og:title" content="{{ page.title | default: t.og_title }}">
+<meta property="og:description" content="{{ page.description | default: t.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/img/jam.jpg' | absolute_url }}">
+<meta property="og:type" content="website">
+{%- if page.alternate %}
+<link rel="alternate" hreflang="cs" href="{{ page.alternate.cs | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ page.alternate.en | absolute_url }}">
+{%- endif %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+{{ page.head }}
+</head>
+<body>
+{% include topbar.html %}
+{{ content }}
+</body>
+</html>

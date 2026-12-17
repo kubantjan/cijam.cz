@@ -1,0 +1,5 @@
+{%- comment -%} Pořadatelé z _config.yml jako odkazy: "A a B" / "A and B". Parametr: sep {%- endcomment -%}
+{%- for o in site.organizers -%}
+{%- unless forloop.first %} {{ include.sep }} {% endunless -%}
+<a href="{{ o.url }}" target="_blank" rel="noopener">{{ o.name }}</a>
+{%- endfor -%}

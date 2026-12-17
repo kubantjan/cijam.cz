@@ -1,0 +1,137 @@
+# Všechny statické texty webu v obou jazycích.
+# Program, místo, cena apod. se nemění tady, ale v program.json (a program v Google Kalendáři).
+# Texty, které vykresluje JavaScript (stav jamu, odpočet…), jsou v app.js v objektu T.
+
+cs:
+  home: /
+  html_title: CI jam Praha · kontaktní improvizace každé úterý
+  description: Jam kontaktní improvizace v Praze každé úterý 18:30–20:30, Wenzigova 1982/20. Příští jam, program na další týdny, co čekat a guidelines.
+  og_title: CI jam Praha · každé úterý
+  nav_label: Navigace
+  nav:
+    - { href: "#program", label: Program }
+    - { href: "#o-jamu", label: O jamu }
+    - { href: "#prubeh", label: Průběh večera }
+    - { href: "#guidelines", label: Guidelines }
+    - { href: "#poprve", label: Jdeš poprvé? }
+  eyebrow: Kontaktní improvizace · každé úterý · Praha
+  h1: Jam kontaktní improvizace
+  loading: Načítám program…
+  noscript: Program se zobrazí po zapnutí JavaScriptu.
+  program_title: Další úterky
+  legend:
+    - { mode: silent, label: Silent jam, text: bez hudby }
+    - { mode: hudebnik, label: Živá hudba, text: hraje hudebník v sále }
+    - { mode: playlist, label: Playlist, text: připravená hudba }
+  about_title: O jamu
+  about_before: S radostí zveme na pravidelný taneční jam kontaktní improvizace, který pořádají
+  about_and: a
+  about_after: . Jam je místo, kde se můžeme společně inspirovat a praktikovat kontaktní improvizaci. Hledat vlastní svobodný tanec či tanec s partnerem, společný pohyb, těžiště a pohybové možnosti ve fyzickém dialogu.
+  facts:
+    when: Kdy
+    every_tuesday: každé úterý
+    where: Kde
+    map: Mapa
+    price: Příspěvek
+    price_note: na prostor, organizaci, hudbu a hostování
+    registration: Registrace
+    registration_value: Není potřeba
+    registration_note: stačí přijít včas
+    hosts: Vedou
+    organizers: Pořádají
+  flow_title: Jak večer probíhá
+  flow:
+    - { time: t1, title: Příchod, text: "Převlékni se, odlož věci, zuj boty. Tančí se naboso nebo v ponožkách." }
+    - { time: t2, title: Úvodní kruh a vedený úvod, text: "Začínáme společně v kruhu a krátce si připomeneme pravidla. Pak krátký vedený úvod, abychom se pomalu dostali „do těla“: třeba small dance ve stoje, uvolnění, spirála do podlahy, válení, práce ve dvojicích. Hodí se i pro úplné začátečníky." }
+    - { time: t3, title: Otevřený jam, text: "Volný tanec bez vedení. Můžeš tančit sólo, v duetu, ve skupince, nebo sedět u kraje a dívat se. Do tance i z tance se vstupuje kdykoli." }
+    - { time: t4, title: Závěrečný kruh, text: "Končíme společně v kruhu. Krátké ztišení a prostor říct jednu věc, se kterou odcházíš. Nikdo nemusí mluvit." }
+  guidelines_title: Guidelines jamu
+  guidelines_intro: Na jamu se řídíme guidelines Available Collective. Před prvním příchodem si je prosím pozorně přečti. Ke stažení i jako
+  guidelines_pdf: /guidelines.pdf
+  guidelines_page_eyebrow: Available Collective · Praha
+  guidelines_page_title: Guidelines jamu kontaktní improvizace
+  back: ← Zpět na program
+  download_pdf: Stáhnout PDF
+  first_title: Jdeš poprvé?
+  first:
+    - title: Co si vzít a jak se připravit
+      items:
+        - Hladké, čisté a pohodlné oblečení, ideálně dlouhé rukávy. Chrániče na kolena se hodí.
+        - Tančí se naboso. Kdo potřebuje boty, vezme si měkkou obuv, kterou nenosí venku.
+        - Bez přezek, pásků a šperků. Zastřižené nehty na rukou i nohou.
+        - Bez parfémů a oblečení se zvířecími chlupy. Láhev s vodou.
+    - title: Co tě čeká
+      items:
+        - Vítáni jsou tanečníci všech úrovní. Úvod na začátku tě do toho provede.
+        - Jam je pro praxi, ne pro výuku. Na lekce se zeptej v závěrečném kruhu.
+        - Klidně přijď jen se podívat, sedět u kraje je v pořádku.
+        - Kdo je pod vlivem omamných látek, bude požádán, aby odešel.
+  contact: "Kontakt:"
+  footer_before: Pořádají
+
+en:
+  home: /en/
+  html_title: CI jam Prague · contact improvisation every Tuesday
+  description: Contact improvisation jam in Prague every Tuesday 18:30–20:30, Wenzigova 1982/20. Next jam, upcoming program, what to expect and guidelines.
+  og_title: CI jam Prague · every Tuesday
+  nav_label: Navigation
+  nav:
+    - { href: "#program", label: Program }
+    - { href: "#o-jamu", label: About }
+    - { href: "#prubeh", label: The evening }
+    - { href: "#guidelines", label: Guidelines }
+    - { href: "#poprve", label: First time? }
+  eyebrow: Contact improvisation · every Tuesday · Prague
+  h1: Contact improvisation jam
+  loading: Loading the program…
+  noscript: Enable JavaScript to see the program.
+  program_title: Upcoming Tuesdays
+  legend:
+    - { mode: silent, label: Silent jam, text: no music }
+    - { mode: hudebnik, label: Live music, text: a musician plays in the room }
+    - { mode: playlist, label: Playlist, text: prepared music }
+  about_title: About the jam
+  about_before: We are happy to invite you to regular dance jams of contact improvisation organized by
+  about_and: and
+  about_after: ". A place where we can get inspired together and practice contact improvisation: search for your own free dance or dance with a partner, joint movement, center of gravity and movement possibilities in physical dialogue."
+  facts:
+    when: When
+    every_tuesday: every Tuesday
+    where: Where
+    map: Map
+    price: Contribution
+    price_note: for rent, organization, music and hosting
+    registration: Registration
+    registration_value: Not needed
+    registration_note: just come on time
+    hosts: Led by
+    organizers: Organized by
+  flow_title: How the evening goes
+  flow:
+    - { time: t1, title: Arrival, text: "Change, put your things away, take off your shoes. We dance barefoot or in socks." }
+    - { time: t2, title: Opening circle and guided warm-up, text: "We begin together in a circle and briefly recall the guidelines. Then a short guided introduction to slowly arrive “in the body”: small dance, releasing, spiralling to the floor, rolling, partner work. Suitable for complete beginners too." }
+    - { time: t3, title: Open jam, text: "Free dance without guidance. Dance solo, in a duet, in a small group, or sit at the edge and watch. You can enter and leave a dance at any time." }
+    - { time: t4, title: Closing circle, text: "We finish together in a circle. A short moment of stillness and space to share one thing you take with you. Nobody has to speak." }
+  guidelines_title: Jam guidelines
+  guidelines_intro: We follow the guidelines of Available Collective. Please read them carefully before your first visit. Also available as
+  guidelines_pdf: https://drive.google.com/file/d/13XK_FpTRJsTSl8TxnfmsS0wOGuRyvtVU/view
+  guidelines_page_eyebrow: Available Collective · Prague
+  guidelines_page_title: Contact improvisation jam guidelines
+  back: ← Back to the program
+  download_pdf: Download PDF
+  first_title: Coming for the first time?
+  first:
+    - title: What to bring and how to prepare
+      items:
+        - Smooth, clean, comfortable clothes, ideally long sleeves. Knee pads are handy.
+        - We dance barefoot. If you need shoes, bring soft footwear you don’t wear outside.
+        - No buckles, belts or jewellery. Trimmed finger and toe nails.
+        - No perfume or clothes with animal hair. A bottle of water.
+    - title: What to expect
+      items:
+        - Dancers of all levels are welcome. The warm-up at the start will guide you in.
+        - The jam is for practice, not for teaching. Ask about classes in the closing circle.
+        - Feel free to just come and watch, sitting at the edge is fine.
+        - Anyone under the influence of drugs or alcohol will be asked to leave.
+  contact: "Contact:"
+  footer_before: Organized by

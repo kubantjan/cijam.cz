@@ -1,0 +1,23 @@
+# Jekyll konfigurace pro GitHub Pages (Pages web sestaví samo při každém pushi).
+# Texty stránek jsou v _data/texts.yml, guidelines v _includes/guidelines/.
+url: https://cijam.cz
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Pořadatelé (zobrazují se v úvodu, v dlaždici a v patičce)
+organizers:
+  - name: Available Collective
+    url: https://www.facebook.com/availablecollective
+  - name: Kmen
+    url: https://www.facebook.com/kmencohousing
+
+exclude:
+  - README.md
+  - scripts/
+  - tests/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - "*.ics"
