@@ -197,3 +197,22 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offse
   .burger{padding:8px 10px}
   .lang a{min-width:34px;padding:4px 8px}
 }
+
+/* skrytá kalkulačka pro hosty (/kalkulacka/) */
+.calc-wrap{max-width:640px;gap:32px}
+.calc{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+.calc small{font-weight:400;color:var(--muted)}
+.calc input[type=number]{font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%}
+.calc fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.calc legend{font-weight:600;font-size:.95rem;margin-bottom:6px}
+.calc .radio{flex-direction:row;align-items:center;gap:10px;font-weight:500}
+.calc-total{font-size:1.1rem}
+.calc-total b{font-family:var(--display);font-size:1.6rem}
+.calc-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.calc-table th,.calc-table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.calc-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.calc-table td:last-child,.calc-table th:last-child{text-align:right;font-weight:700}
+.calc-table tr.sub td{color:var(--muted);font-weight:400;font-size:.92rem;padding-top:6px;padding-bottom:6px}
+.calc-note{color:var(--bad);font-weight:600}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

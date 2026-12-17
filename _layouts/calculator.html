@@ -1,0 +1,74 @@
+---
+layout: default
+---
+{%- comment -%}
+Skrytá kalkulačka pro hosty (na web nevede žádný odkaz). Pravidla jsou v _data/finance.yml.
+{%- endcomment -%}
+{%- assign fin = site.data.finance -%}
+<div class="wrap calc-wrap">
+  <header class="page-head">
+    <span class="eyebrow">Pro hosty jamu</span>
+    <h1>Kolik kdo dostane</h1>
+    <p class="lede">Zadej, kolik lidí zaplatilo, a jestli hrál hudebník. Pravidla podle dokumentu „JAMS CI – organizace“: nájem {{ fin.space }} Kč za prostor se platí z podílu organizátorů.</p>
+  </header>
+
+  <form class="calc" id="calc" onsubmit="return false">
+    <label>Počet platících lidí
+      <input type="number" id="people" min="0" step="1" value="10" inputmode="numeric">
+    </label>
+    <label>Vstupné na osobu (Kč)
+      <input type="number" id="price" min="0" step="10" value="{{ fin.price }}" inputmode="numeric">
+    </label>
+    <label>Vybráno celkem (Kč)
+      <input type="number" id="total" min="0" step="10" inputmode="numeric" placeholder="spočítá se samo">
+      <small>Vyplň, jen když se vybralo jinak než lidi × vstupné (třeba někdo dal víc).</small>
+    </label>
+    <fieldset>
+      <legend>Hudba</legend>
+      <label class="radio"><input type="radio" name="music" value="yes" checked> Hrál hudebník</label>
+      <label class="radio"><input type="radio" name="music" value="no"> Bez hudebníka (silent / playlist)</label>
+    </fieldset>
+  </form>
+
+  <section class="calc-out" aria-live="polite">
+    <p class="calc-total">Vybráno: <b id="o-total">0 Kč</b></p>
+    <table class="calc-table">
+      <thead><tr><th>Kdo</th><th>Podíl</th><th>Částka</th></tr></thead>
+      <tbody>
+        <tr><td>Host</td><td id="p-host"></td><td id="o-host"></td></tr>
+        <tr id="row-musician"><td>Hudebník</td><td id="p-musician"></td><td id="o-musician"></td></tr>
+        <tr><td>Organizátoři</td><td id="p-organizers"></td><td id="o-organizers"></td></tr>
+        <tr class="sub"><td>z toho nájem za prostor</td><td></td><td id="o-space"></td></tr>
+        <tr class="sub"><td>organizátorům po nájmu</td><td></td><td id="o-org-net"></td></tr>
+      </tbody>
+    </table>
+    <p class="calc-note" id="o-warn" hidden>Podíl organizátorů nepokryl nájem za prostor.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var RULES = {{ fin | jsonify }};
+  var $ = function (id) { return document.getElementById(id); };
+  var kc = function (n) { return Math.round(n).toLocaleString('cs-CZ') + ' Kč'; };
+  function calc() {
+    var people = +$('people').value || 0, price = +$('price').value || 0;
+    var typed = $('total').value.trim();
+    var total = typed === '' ? people * price : +typed || 0;
+    var withMusic = document.querySelector('input[name=music]:checked').value === 'yes';
+    var r = withMusic ? RULES.with_musician : RULES.without_musician;
+    var org = total * r.organizers / 100;
+    $('o-total').textContent = kc(total);
+    ['host', 'musician', 'organizers'].forEach(function (k) {
+      $('p-' + k).textContent = r[k] + ' %';
+      $('o-' + k).textContent = kc(total * r[k] / 100);
+    });
+    $('row-musician').hidden = !withMusic;
+    $('o-space').textContent = '−' + kc(RULES.space);
+    $('o-org-net').textContent = kc(org - RULES.space);
+    $('o-warn').hidden = org >= RULES.space;
+  }
+  $('calc').addEventListener('input', calc);
+  calc();
+})();
+</script>

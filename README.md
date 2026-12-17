@@ -12,6 +12,7 @@ Web úterního jamu kontaktní improvizace v Praze. Statický web postavený na 
 | pořadatele a jejich odkazy | `_config.yml` → `organizers` |
 | guidelines (doslovný text z PDF) | `_includes/guidelines/cs.md`, `_includes/guidelines/en.md` |
 | texty, které skládá JavaScript (stav „Koná se“, odpočet, popisky hudby) | `app.js` → objekt `T` |
+| pravidla dělení peněz (skrytá kalkulačka `/kalkulacka/`) | `_data/finance.yml` |
 | vzhled | `style.css` |
 | fotka v záhlaví | `img/jam.jpg` + `img/jam.webp` (1200×628) |
 
