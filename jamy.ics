@@ -5,260 +5,261 @@ X-WR-CALNAME:CI jamy Praha
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-WR-TIMEZONE:Europe/Prague
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270105T173000Z
 DTEND:20270105T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-01-05@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nHostuje: Anna a Honza\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270112T173000Z
 DTEND:20270112T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-01-12@cijam.cz
-DESCRIPTION:Hudbu upřesníme\nHostuje: Janka\nhttps://cijam.cz/
+DESCRIPTION:Hudbu upřesníme\nHostuje: Janka\nSpeciální formát: nejdř
+ ív lab a pak jam\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270119T173000Z
 DTEND:20270119T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-01-19@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nHostuje: Adam\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270126T173000Z
 DTEND:20270126T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-01-26@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nHostuje: Gábi\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270202T173000Z
 DTEND:20270202T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-02-02@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270209T173000Z
 DTEND:20270209T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-02-09@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270216T173000Z
 DTEND:20270216T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-02-16@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270223T173000Z
 DTEND:20270223T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-02-23@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270302T173000Z
 DTEND:20270302T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-03-02@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270309T173000Z
 DTEND:20270309T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-03-09@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270316T173000Z
 DTEND:20270316T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-03-16@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270323T173000Z
 DTEND:20270323T193000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-03-23@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270330T163000Z
 DTEND:20270330T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-03-30@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270406T163000Z
 DTEND:20270406T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-04-06@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270413T163000Z
 DTEND:20270413T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-04-13@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270420T163000Z
 DTEND:20270420T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-04-20@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270427T163000Z
 DTEND:20270427T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-04-27@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270504T163000Z
 DTEND:20270504T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-05-04@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270511T163000Z
 DTEND:20270511T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-05-11@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270518T163000Z
 DTEND:20270518T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-05-18@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270525T163000Z
 DTEND:20270525T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-05-25@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270601T163000Z
 DTEND:20270601T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-06-01@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270608T163000Z
 DTEND:20270608T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-06-08@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270615T163000Z
 DTEND:20270615T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-06-15@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270622T163000Z
 DTEND:20270622T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-06-22@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
 URL:https://cijam.cz/
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Jam kontaktní improvizace
+SUMMARY:Úterní jam kontaktní improvizace
 DTSTART:20270629T163000Z
 DTEND:20270629T183000Z
-DTSTAMP:20261217T094759Z
+DTSTAMP:20261217T211137Z
 UID:2027-06-29@cijam.cz
 DESCRIPTION:Hudbu upřesníme\nhttps://cijam.cz/
 LOCATION:Wenzigova 1982/20\, 120 00 Praha 2
