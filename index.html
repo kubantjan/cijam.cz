@@ -24,9 +24,8 @@
 <body>
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="./">cijam<span>.cz</span></a>
-  <input type="checkbox" id="nav-t" class="nav-t" aria-hidden="true" tabindex="-1">
-  <label for="nav-t" class="burger" aria-label="Menu"><span></span>Menu</label>
-  <nav class="mainnav" onclick="if(event.target.tagName==='A')document.getElementById('nav-t').checked=false" aria-label="Navigace"><a href="#program">Program</a><a href="#o-jamu">O jamu</a><a href="#prubeh">Průběh večera</a><a href="#guidelines">Guidelines</a><a href="#poprve">Jdeš poprvé?</a></nav>
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o)"><span aria-hidden="true"></span><b>Menu</b></button>
+  <nav class="mainnav" id="mainnav" onclick="if(event.target.tagName==='A')this.previousElementSibling.setAttribute('aria-expanded','false')" aria-label="Navigace"><a href="#program">Program</a><a href="#o-jamu">O jamu</a><a href="#prubeh">Průběh večera</a><a href="#guidelines">Guidelines</a><a href="#poprve">Jdeš poprvé?</a></nav>
   <nav class="lang" aria-label="Jazyk / Language"><a aria-current="page" href="./" lang="cs">CZ</a><a href="en/" lang="en">EN</a></nav>
 </div></div>
 
