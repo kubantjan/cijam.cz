@@ -1,0 +1,8 @@
+---
+layout: null
+---
+# Vyhledávače i AI asistenti jsou vítáni. Kalkulačka pro hosty má noindex.
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

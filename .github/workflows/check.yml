@@ -16,8 +16,8 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - name: Testy synchronizace kalendáře
         run: python -m unittest discover tests
-      - name: program.json je platný JSON
-        run: python -m json.tool program.json > /dev/null
+      - name: _data/program.json je platný JSON
+        run: python -m json.tool _data/program.json > /dev/null
   build:
     runs-on: ubuntu-latest
     steps:

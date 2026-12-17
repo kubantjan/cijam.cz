@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stáhne kalendář jamů (iCal) a přepíše sekci "program" v program.json.
+"""Stáhne kalendář jamů (iCal) a přepíše sekci "program" v _data/program.json.
 
 Použití:
     CAL_ICS_URL=https://calendar.google.com/calendar/ical/.../basic.ics python scripts/sync_calendar.py
@@ -32,7 +32,7 @@ import recurring_ical_events
 
 TZ = ZoneInfo("Europe/Prague")
 ROOT = Path(__file__).resolve().parent.parent
-PROGRAM = ROOT / "program.json"
+PROGRAM = ROOT / "_data" / "program.json"
 FEED = ROOT / "jamy.ics"
 SITE_URL = "https://cijam.cz/"
 MUSIC = {"silent": "Silent jam (bez hudby)", "hudebnik": "Živá hudba", "playlist": "Playlist", "": "Hudbu upřesníme"}

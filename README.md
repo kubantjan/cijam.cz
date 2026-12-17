@@ -7,7 +7,7 @@ Web úterního jamu kontaktní improvizace v Praze. Statický web postavený na 
 | Chci změnit… | Soubor |
 |---|---|
 | program (hudba, kdo hostuje, poznámka, zrušení) | **Google Kalendář „Úterní CI Jams“**, ne soubor (viz níže) |
-| místo, čas, cenu, kdo vede, kontakt, začátek a konec sezóny, časy průběhu večera | `program.json` → `info` (anglické varianty v `info_en`) |
+| místo, čas, cenu, kdo vede, kontakt, začátek a konec sezóny, časy průběhu večera | `_data/program.json` → `info` (anglické varianty v `info_en`) |
 | texty stránky (nadpisy, „O jamu“, průběh večera, „Jdeš poprvé?“, menu) v CZ i EN | `_data/texts.yml` |
 | pořadatele a jejich odkazy | `_config.yml` → `organizers` |
 | guidelines (doslovný text z PDF) | `_includes/guidelines/cs.md`, `_includes/guidelines/en.md` |
@@ -31,9 +31,11 @@ _includes/                horní lišta, pořadatelé, guidelines
 index.html, en/index.html, guidelines.html, en/guidelines.html
                           jen hlavičky (jazyk, šablona), obsah je v šablonách
 app.js                    načte program.json, vykreslí příští jam a další úterky
-program.json              info o jamu + program (program přepisuje synchronizace)
-jamy.ics                  veřejný kalendář k odběru, generuje ho synchronizace z program.json
-scripts/sync_calendar.py  převod kalendáře na program.json
+_data/program.json        info o jamu + program (program přepisuje synchronizace); /program.json ho jen vydává pro app.js
+robots.txt, sitemap.xml   pro vyhledávače (kalkulačka v sitemapě není a má noindex)
+llms.txt, llms-full.txt   souhrn webu a programu pro AI asistenty (generuje Jekyll z dat)
+jamy.ics                  veřejný kalendář k odběru, generuje ho synchronizace z _data/program.json
+scripts/sync_calendar.py  převod kalendáře na _data/program.json
 tests/                    testy synchronizace
 ```
 
@@ -41,7 +43,7 @@ Novou sekci úvodní stránky přidáš do `_layouts/home.html` a texty k ní do
 
 ## Program z Google Kalendáře
 
-GitHub Action `.github/workflows/sync-calendar.yml` každou hodinu stáhne kalendář (tajná iCal adresa v secretu `GOOGLE_CALENDAR`) a přepíše sekci `program` v `program.json` a veřejný kalendář `jamy.ics` (odběr na webu pod seznamem úterků; zrušené jamy v něm nejsou). Když se něco změní, aktualizuje i `updated` (na webu „Program aktualizován …“). Ručně: **Actions → Synchronizace programu z kalendáře → Run workflow**.
+GitHub Action `.github/workflows/sync-calendar.yml` každou hodinu stáhne kalendář (tajná iCal adresa v secretu `GOOGLE_CALENDAR`) a přepíše sekci `program` v `_data/program.json` a veřejný kalendář `jamy.ics` (odběr na webu pod seznamem úterků; zrušené jamy v něm nejsou). Když se něco změní, aktualizuje i `updated` (na webu „Program aktualizován …“). Ručně: **Actions → Synchronizace programu z kalendáře → Run workflow**.
 
 ### Jak psát události v kalendáři
 
@@ -63,7 +65,7 @@ Synchronizace přepisuje celou sekci `program`, ruční úpravy programu v soubo
 
 ## Kontroly
 
-`.github/workflows/check.yml` při každém pushi spustí testy synchronizace, zkontroluje `program.json` a zkusí web sestavit Jekyllem.
+`.github/workflows/check.yml` při každém pushi spustí testy synchronizace, zkontroluje `_data/program.json` a zkusí web sestavit Jekyllem.
 
 ## Lokální náhled
 

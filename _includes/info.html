@@ -1,0 +1,3 @@
+{%- comment -%} Jedna položka z _data/program.json → info (v angličtině přednostně z info_en). Použití: {% include info.html k="place" %} {%- endcomment -%}
+{%- assign _p = site.data.program -%}
+{%- if page.lang == "en" and _p.info_en[include.k] -%}{{ _p.info_en[include.k] }}{%- else -%}{{ _p.info[include.k] }}{%- endif -%}

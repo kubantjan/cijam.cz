@@ -1,0 +1,52 @@
+{
+  "updated": "2026-12-17T10:47:59+01:00",
+  "info": {
+    "start": "2027-01-05",
+    "end": "2027-06-29",
+    "name": "Jam kontaktní improvizace",
+    "time": "18:30–20:30",
+    "place": "Wenzigova 1982/20, 120 00 Praha 2",
+    "price": "200 Kč · free for Ukrainian dancers",
+    "hosts": "Janka Hríbiková, Gabriela Malíková, Anna Hau, Jan Kubant, Adam Wichera a hosté",
+    "contact": "",
+    "t1": "před 18:30",
+    "t2": "18:30",
+    "t3": "cca 18:50",
+    "t4": "cca 20:15"
+  },
+  "info_en": {
+    "price": "200 CZK · free for Ukrainian dancers",
+    "hosts": "Janka Hríbiková, Gabriela Malíková, Anna Hau, Jan Kubant, Adam Wichera and guests",
+    "t1": "before 18:30",
+    "t3": "approx. 18:50",
+    "t4": "approx. 20:15"
+  },
+  "program": {
+    "2027-01-05": { "mode": "", "who": "", "host": "Anna a Honza", "note": "" },
+    "2027-01-12": { "mode": "", "who": "", "host": "Janka", "note": "" },
+    "2027-01-19": { "mode": "", "who": "", "host": "Adam", "note": "" },
+    "2027-01-26": { "mode": "", "who": "", "host": "Gábi", "note": "" },
+    "2027-02-02": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-02-09": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-02-16": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-02-23": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-03-02": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-03-09": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-03-16": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-03-23": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-03-30": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-04-06": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-04-13": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-04-20": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-04-27": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-05-04": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-05-11": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-05-18": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-05-25": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-06-01": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-06-08": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-06-15": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-06-22": { "mode": "", "who": "", "host": "", "note": "" },
+    "2027-06-29": { "mode": "", "who": "", "host": "", "note": "" }
+  }
+}

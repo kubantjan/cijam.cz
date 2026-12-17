@@ -1,0 +1,17 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} Všechny stránky kromě těch s noindex (kalkulačka). {%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for p in site.html_pages %}{% unless p.head contains "noindex" %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    {%- if p.alternate %}
+    <xhtml:link rel="alternate" hreflang="cs" href="{{ p.alternate.cs | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ p.alternate.en | absolute_url }}"/>
+    {%- endif %}
+  </url>
+{%- endunless %}{% endfor %}
+</urlset>

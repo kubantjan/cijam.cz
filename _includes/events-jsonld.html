@@ -1,0 +1,35 @@
+{%- comment -%}
+Strukturovaná data schema.org/Event pro každý nadcházející jam (Google, AI vyhledávače).
+Vše se bere z _data/program.json, nic se tu ručně neupravuje. Čas je místní (Praha), bez posunu, jak Google povoluje.
+{%- endcomment -%}
+{%- assign _t = site.data.texts[page.lang] -%}
+{%- assign _i = site.data.program.info -%}
+{%- assign _today = site.time | date: "%Y-%m-%d" -%}
+{%- assign _tm = _i.time | replace: "-", "–" | split: "–" -%}
+{%- assign _from = _tm[0] | strip -%}{%- assign _to = _tm[1] | strip -%}
+{%- assign _pl = _i.place | split: ", " -%}
+{%- assign _city = _pl[1] | default: "Praha" -%}
+{%- assign _price = _i.price | split: " " | first -%}
+{%- capture _name %}{% include info.html k="name" %}{% endcapture -%}
+{%- capture _org %}[{% for o in site.organizers %}{"@type":"Organization","name":{{ o.name | jsonify }},"url":{{ o.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture -%}
+<script type="application/ld+json">
+[
+{%- assign _first = true -%}
+{%- for d in site.data.program.program -%}{%- if d[0] >= _today -%}
+{%- capture _desc %}{% assign jam = d[1] %}{% include jam-line.html e=jam %}{% endcapture -%}
+{%- unless _first %},{% endunless %}{% assign _first = false %}
+{"@context":"https://schema.org","@type":"Event",
+"name":{{ _name | jsonify }},
+"startDate":"{{ d[0] }}T{{ _from }}","endDate":"{{ d[0] }}T{{ _to }}",
+"eventStatus":"https://schema.org/{% if d[1].mode == 'zruseno' %}EventCancelled{% else %}EventScheduled{% endif %}",
+"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+"description":{{ _desc | strip | jsonify }},
+"image":["{{ '/img/jam.jpg' | absolute_url }}"],
+"url":"{{ page.url | absolute_url }}",
+"inLanguage":"{{ page.lang }}",
+"location":{"@type":"Place","name":{{ _pl[0] | jsonify }},"address":{"@type":"PostalAddress","streetAddress":{{ _pl[0] | jsonify }},"postalCode":{{ _city | slice: 0, 6 | jsonify }},"addressLocality":{{ _city | slice: 7, 40 | default: _city | jsonify }},"addressCountry":"CZ"}},
+"offers":{"@type":"Offer","price":"{{ _price }}","priceCurrency":"CZK","availability":"https://schema.org/InStock","url":"{{ page.url | absolute_url }}"},
+"organizer":{{ _org }}}
+{%- endif -%}{%- endfor %}
+]
+</script>

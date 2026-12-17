@@ -1,0 +1,5 @@
+{%- comment -%} Jeden jam jako text (bez JavaScriptu, pro vyhledávače a AI): hudba, kdo hraje, kdo hostuje, poznámka. Parametr e = záznam z programu. {%- endcomment -%}
+{%- assign _t = site.data.texts[page.lang] -%}{%- assign _m = include.e.mode | default: "nic" -%}
+{{- _t.modes[_m] -}}{%- if include.e.who != "" and _m != "zruseno" %}: {{ include.e.who }}{% endif -%}
+{%- if include.e.host != "" and _m != "zruseno" %} · {{ _t.hosts_prefix }}{% if page.lang == "en" %}{{ include.e.host | replace: " a ", " & " }}{% else %}{{ include.e.host }}{% endif %}{% endif -%}
+{%- if include.e.note != "" %} · {{ include.e.note }}{% endif -%}

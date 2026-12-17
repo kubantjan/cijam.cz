@@ -137,6 +137,7 @@ section{display:flex;flex-direction:column;gap:var(--s3)}
 /* další úterky: řádky jako v tabulce, každý jde rozkliknout */
 .weeks{list-style:none;margin:0;padding:0;border-top:var(--rule)}
 .wk{border-bottom:var(--rule)}
+.wk-static{padding:var(--s2) 0;border-bottom:var(--rule)}
 .wk summary{display:grid;grid-template-columns:4.5rem 8.5rem minmax(0,1fr) 1rem;column-gap:var(--s2);align-items:baseline;padding:var(--s2) 0;cursor:pointer;list-style:none}
 .wk summary::-webkit-details-marker,.more > summary::-webkit-details-marker{display:none}
 .wk summary::after,.more > summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-3px) rotate(45deg);justify-self:end;transition:transform 150ms}

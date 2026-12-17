@@ -2,16 +2,26 @@
 layout: default
 ---
 {%- assign t = site.data.texts[page.lang] -%}
+{%- comment -%} Bez JavaScriptu (vyhledávače, AI) se zobrazí program přímo z _data/program.json; app.js ho pak nahradí interaktivní verzí. {%- endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign datefmt = "%-d. %-m. %Y" -%}{%- if page.lang == "en" -%}{%- assign datefmt = "%-d %b %Y" -%}{%- endif -%}
 <header class="hero">
   <div class="hero-in">
     <div class="hero-text">
       <p class="eyebrow">{{ t.eyebrow }}</p>
       <h1>{{ t.h1 }}</h1>
-      <div id="next" class="next" aria-live="polite"><p class="sub">{{ t.loading }}</p></div>
+      <div id="next" class="next" aria-live="polite">
+        {%- for d in site.data.program.program %}{% if d[0] >= today %}
+        <span class="kicker">{{ t.next_static }}</span>
+        <div class="big">{{ d[0] | date: datefmt }}</div>
+        <p class="sub">{% include info.html k="time" %} · {% include info.html k="place" %}</p>
+        <p>{% assign jam = d[1] %}{% include jam-line.html e=jam %}</p>
+        {%- break %}{% endif %}{% endfor %}
+      </div>
     </div>
     <picture class="hero-img">
       <source srcset="/img/jam.webp" type="image/webp">
-      <img src="/img/jam.jpg" alt="" width="1200" height="628" fetchpriority="high">
+      <img src="/img/jam.jpg" alt="{{ t.img_alt }}" width="1200" height="628" fetchpriority="high">
     </picture>
   </div>
 </header>
@@ -19,7 +29,11 @@ layout: default
 <main class="wrap">
   <section id="program" aria-labelledby="h-weeks">
     <h2 id="h-weeks">{{ t.program_title }}</h2>
-    <ul id="weeks" class="weeks"></ul>
+    <ul id="weeks" class="weeks">
+      {%- for d in site.data.program.program %}{% if d[0] >= today %}
+      <li class="wk-static"><b>{{ d[0] | date: datefmt }}</b> · {% assign jam = d[1] %}{% include jam-line.html e=jam %}</li>
+      {%- endif %}{% endfor %}
+    </ul>
     <details id="more" class="more" hidden><summary></summary><div id="more-list"></div></details>
     <p class="subscribe">{{ t.subscribe }}: <a href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fcijam.cz%2Fjamy.ics" target="_blank" rel="noopener">{{ t.subscribe_google }}</a> · <a href="webcal://cijam.cz/jamy.ics">{{ t.subscribe_other }}</a></p>
     <p class="legend">
@@ -32,11 +46,11 @@ layout: default
     <p class="lede">{{ t.about_before }} {% include organizers.html sep=t.about_and %}{{ t.about_after }}</p>
     {%- assign f = t.facts %}
     <div class="facts">
-      <div class="fact"><span class="fact-k">{{ f.when }}</span><span class="fact-v"><b>{{ f.every_tuesday }} <span data-f="time"></span></b><span data-wrap="season"><br><span data-f="season"></span></span></span></div>
-      <div class="fact"><span class="fact-k">{{ f.where }}</span><span class="fact-v"><b data-f="place"></b><br><a data-map target="_blank" rel="noopener">{{ f.map }}</a></span></div>
-      <div class="fact"><span class="fact-k">{{ f.price }}</span><span class="fact-v"><b data-f="price"></b><br>{{ f.price_note }}</span></div>
+      <div class="fact"><span class="fact-k">{{ f.when }}</span><span class="fact-v"><b>{{ f.every_tuesday }} <span data-f="time">{% include info.html k="time" %}</span></b><span data-wrap="season"><br><span data-f="season"></span></span></span></div>
+      <div class="fact"><span class="fact-k">{{ f.where }}</span><span class="fact-v"><b data-f="place">{% include info.html k="place" %}</b><br><a data-map href="https://mapy.cz/zakladni?q={{ site.data.program.info.place | url_encode }}" target="_blank" rel="noopener">{{ f.map }}</a></span></div>
+      <div class="fact"><span class="fact-k">{{ f.price }}</span><span class="fact-v"><b data-f="price">{% include info.html k="price" %}</b><br>{{ f.price_note }}</span></div>
       <div class="fact"><span class="fact-k">{{ f.registration }}</span><span class="fact-v"><b>{{ f.registration_value }}</b><br>{{ f.registration_note }}</span></div>
-      <div class="fact"><span class="fact-k">{{ f.hosts }}</span><span class="fact-v"><span data-f="hosts"></span></span></div>
+      <div class="fact"><span class="fact-k">{{ f.hosts }}</span><span class="fact-v"><span data-f="hosts">{% include info.html k="hosts" %}</span></span></div>
       <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% include organizers.html sep="<br>" %}</b></span></div>
     </div>
   </section>
@@ -45,7 +59,7 @@ layout: default
     <h2 id="h-flow">{{ t.flow_title }}</h2>
     <ol class="flow">
       {%- for s in t.flow %}
-      <li><span class="tm" data-f="{{ s.time }}"></span><div class="bd"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
+      <li><span class="tm" data-f="{{ s.time }}">{% include info.html k=s.time %}</span><div class="bd"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
       {%- endfor %}
     </ol>
   </section>
@@ -68,9 +82,10 @@ layout: default
   </section>
 
   <footer>
-    <p data-wrap="contact">{{ t.contact }} <span data-f="contact"></span></p>
+    <p data-wrap="contact"{% unless site.data.program.info.contact != "" %} hidden{% endunless %}>{{ t.contact }} <span data-f="contact">{% include info.html k="contact" %}</span></p>
     <p>{{ t.footer_before }} {% include organizers.html sep=t.about_and %}.</p>
     <p id="updated" hidden></p>
   </footer>
 </main>
 <noscript><p style="text-align:center">{{ t.noscript }}</p></noscript>
+{% include events-jsonld.html %}

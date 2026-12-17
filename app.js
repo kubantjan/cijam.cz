@@ -1,5 +1,5 @@
 /* Načte program.json a vykreslí příští jam (hero) a další úterky.
-   Program se upravuje v Google Kalendáři (synchronizace do program.json), tento soubor není potřeba měnit. */
+   Program se upravuje v Google Kalendáři (synchronizace do _data/program.json), tento soubor není potřeba měnit. */
 (function () {
   var LANG = document.documentElement.lang === 'en' ? 'en' : 'cs';
   var T = {

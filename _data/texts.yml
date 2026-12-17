@@ -1,5 +1,5 @@
 # Všechny statické texty webu v obou jazycích.
-# Program, místo, cena apod. se nemění tady, ale v program.json (a program v Google Kalendáři).
+# Program, místo, cena apod. se nemění tady, ale v _data/program.json (a program v Google Kalendáři).
 # Texty, které vykresluje JavaScript (stav jamu, odpočet…), jsou v app.js v objektu T.
 
 cs:
@@ -7,6 +7,10 @@ cs:
   html_title: CI jam Praha · kontaktní improvizace každé úterý
   description: Jam kontaktní improvizace v Praze každé úterý 18:30–20:30, Wenzigova 1982/20. Příští jam, program na další týdny, co čekat a guidelines.
   og_title: CI jam Praha · každé úterý
+  img_alt: Tanečníci na jamu kontaktní improvizace v Praze
+  next_static: Příští jam
+  modes: { silent: Silent jam (bez hudby), hudebnik: Živá hudba, playlist: Playlist, zruseno: Nekoná se, nic: Hudbu upřesníme }
+  hosts_prefix: "Hostuje "
   nav_label: Navigace
   nav:
     - { href: "#program", label: Program }
@@ -78,6 +82,10 @@ en:
   html_title: CI jam Prague · contact improvisation every Tuesday
   description: Contact improvisation jam in Prague every Tuesday 18:30–20:30, Wenzigova 1982/20. Next jam, upcoming program, what to expect and guidelines.
   og_title: CI jam Prague · every Tuesday
+  img_alt: Dancers at a contact improvisation jam in Prague
+  next_static: Next jam
+  modes: { silent: Silent jam (no music), hudebnik: Live music, playlist: Playlist, zruseno: Cancelled, nic: Music to be announced }
+  hosts_prefix: "Hosted by "
   nav_label: Navigation
   nav:
     - { href: "#program", label: Program }

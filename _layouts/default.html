@@ -11,11 +11,20 @@
 <meta property="og:description" content="{{ page.description | default: t.description }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ '/img/jam.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="{{ t.img_alt }}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="cijam.cz">
+<meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}cs_CZ{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
 {%- if page.alternate %}
 <link rel="alternate" hreflang="cs" href="{{ page.alternate.cs | absolute_url }}">
 <link rel="alternate" hreflang="en" href="{{ page.alternate.en | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ page.alternate.cs | absolute_url }}">
 {%- endif %}
+<link rel="alternate" type="text/calendar" title="CI jamy Praha" href="/jamy.ics">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

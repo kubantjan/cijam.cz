@@ -1,0 +1,19 @@
+---
+layout: null
+lang: en
+---
+{% include llms.md full=true %}
+
+## Coming for the first time?
+{% for col in site.data.texts.en.first %}
+### {{ col.title }}
+
+{% for x in col.items %}- {{ x }}
+{% endfor %}{% endfor %}
+## Jam guidelines (English, verbatim)
+
+{% include guidelines/en.md %}
+
+## Guidelines jamu (česky, doslovně)
+
+{% include guidelines/cs.md %}
