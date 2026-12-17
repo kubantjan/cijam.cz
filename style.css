@@ -160,3 +160,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offse
   .weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wrap{gap:56px;padding-top:40px}
 }
+
+/* full guidelines on the main page */
+.guide{max-width:72ch;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;gap:12px}
+.guide h3{font-size:1.25rem;margin-top:18px}
+.guide h4{font-family:var(--display);font-size:1.05rem;font-weight:700;margin:12px 0 0;color:var(--accent)}
+.guide ul{color:var(--muted)}
+.guide > p:first-child{color:var(--muted)}
+@media (max-width:560px){.guide{padding:20px}}
