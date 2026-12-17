@@ -50,6 +50,7 @@ cs:
     - { time: t4, title: Závěrečný kruh, text: "Končíme společně v kruhu. Krátké ztišení a prostor říct jednu věc, se kterou odcházíš. Nikdo nemusí mluvit." }
   guidelines_title: Guidelines jamu
   guidelines_intro: Na jamu se řídíme guidelines Available Collective. Před prvním příchodem si je prosím pozorně přečti. Ke stažení i jako
+  guidelines_enforce: Kdo pravidla opakovaně nebo vážně nerespektuje, může být požádán, aby jam opustil. Organizátoři si vyhrazují právo nepustit ho na další jamy.
   guidelines_pdf: /guidelines.pdf
   guidelines_page_eyebrow: Available Collective · Praha
   guidelines_page_title: Guidelines jamu kontaktní improvizace
@@ -120,6 +121,7 @@ en:
     - { time: t4, title: Closing circle, text: "We finish together in a circle. A short moment of stillness and space to share one thing you take with you. Nobody has to speak." }
   guidelines_title: Jam guidelines
   guidelines_intro: We follow the guidelines of Available Collective. Please read them carefully before your first visit. Also available as
+  guidelines_enforce: Anyone who repeatedly or seriously disregards these guidelines may be asked to leave the jam. The organizers reserve the right to refuse them entry to future jams.
   guidelines_pdf: https://drive.google.com/file/d/13XK_FpTRJsTSl8TxnfmsS0wOGuRyvtVU/view
   guidelines_page_eyebrow: Available Collective · Prague
   guidelines_page_title: Contact improvisation jam guidelines

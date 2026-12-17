@@ -1,5 +1,6 @@
 {%- comment -%}
 Celé guidelines (doslovně z PDF) z _includes/guidelines/<jazyk>.md.
+Pod ně přidá větu o vyloučení (guidelines_enforce v _data/texts.yml), ta v PDF není.
 Parametr demote=true posune nadpisy o úroveň níž (na úvodní stránce je nad nimi ještě nadpis sekce).
 {%- endcomment -%}
 {%- capture md %}{% include guidelines/{{ page.lang }}.md %}{% endcapture -%}
@@ -8,3 +9,4 @@ Parametr demote=true posune nadpisy o úroveň níž (na úvodní stránce je na
 {%- assign html = html | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' -%}
 {%- endif -%}
 {{ html }}
+<p class="enforce"><strong>{{ site.data.texts[page.lang].guidelines_enforce }}</strong></p>
