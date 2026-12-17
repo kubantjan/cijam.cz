@@ -1,7 +1,6 @@
 # Pravidla dělení peněz z jamu (zdroj: Google Doc „JAMS CI – organizace“, sekce Finance).
-# Používá je skrytá kalkulačka na /kalkulacka/.
+# Používá je skrytá kalkulačka na /kalkulacka/. Organizátoři ze svého podílu platí i prostor.
 price: 200          # vstupné na osobu v Kč
-space: 60           # nájem za prostor v Kč, platí se z podílu organizátorů
 with_musician:      # podíly v %, když hraje hudebník
   host: 50
   musician: 30

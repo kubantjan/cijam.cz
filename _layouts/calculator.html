@@ -9,7 +9,7 @@ Skrytá kalkulačka pro hosty (na web nevede žádný odkaz). Pravidla jsou v _d
   <header class="page-head">
     <span class="eyebrow">Pro hosty jamu</span>
     <h1>Kolik kdo dostane</h1>
-    <p class="lede">Zadej, kolik lidí zaplatilo, a jestli hrál hudebník. Pravidla podle dokumentu „JAMS CI – organizace“: nájem {{ fin.space }} Kč za prostor se platí z podílu organizátorů.</p>
+    <p class="lede">Zadej, kolik lidí zaplatilo, a jestli hrál hudebník. Pravidla podle dokumentu „JAMS CI – organizace“.</p>
   </header>
 
   <form class="calc" id="calc" onsubmit="return false">
@@ -37,12 +37,9 @@ Skrytá kalkulačka pro hosty (na web nevede žádný odkaz). Pravidla jsou v _d
       <tbody>
         <tr><td>Host</td><td id="p-host"></td><td id="o-host"></td></tr>
         <tr id="row-musician"><td>Hudebník</td><td id="p-musician"></td><td id="o-musician"></td></tr>
-        <tr><td>Organizátoři</td><td id="p-organizers"></td><td id="o-organizers"></td></tr>
-        <tr class="sub"><td>z toho nájem za prostor</td><td></td><td id="o-space"></td></tr>
-        <tr class="sub"><td>organizátorům po nájmu</td><td></td><td id="o-org-net"></td></tr>
+        <tr><td>Organizátoři<br><small>z toho platí i prostor</small></td><td id="p-organizers"></td><td id="o-organizers"></td></tr>
       </tbody>
     </table>
-    <p class="calc-note" id="o-warn" hidden>Podíl organizátorů nepokryl nájem za prostor.</p>
   </section>
 </div>
 
@@ -57,16 +54,12 @@ Skrytá kalkulačka pro hosty (na web nevede žádný odkaz). Pravidla jsou v _d
     var total = typed === '' ? people * price : +typed || 0;
     var withMusic = document.querySelector('input[name=music]:checked').value === 'yes';
     var r = withMusic ? RULES.with_musician : RULES.without_musician;
-    var org = total * r.organizers / 100;
     $('o-total').textContent = kc(total);
     ['host', 'musician', 'organizers'].forEach(function (k) {
       $('p-' + k).textContent = r[k] + ' %';
       $('o-' + k).textContent = kc(total * r[k] / 100);
     });
     $('row-musician').hidden = !withMusic;
-    $('o-space').textContent = '−' + kc(RULES.space);
-    $('o-org-net').textContent = kc(org - RULES.space);
-    $('o-warn').hidden = org >= RULES.space;
   }
   $('calc').addEventListener('input', calc);
   calc();
