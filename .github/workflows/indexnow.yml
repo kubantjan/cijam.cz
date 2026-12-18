@@ -1,0 +1,24 @@
+name: Ohlášení vyhledávačům (IndexNow)
+
+# Po každé ruční změně webu na main. Změny z kalendáře ohlašuje přímo synchronizace
+# (push z GitHub Action jiné workflow nespouští).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/**"
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/indexnow.sh

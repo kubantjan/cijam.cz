@@ -26,6 +26,7 @@ jobs:
           CAL_ICS_URL: ${{ secrets.GOOGLE_CALENDAR }}
         run: python scripts/sync_calendar.py
       - name: Uložit změny
+        id: save
         run: |
           if git diff --quiet _data/program.json jamy.ics; then
             echo "Program se nezměnil."
@@ -36,3 +37,8 @@ jobs:
           git add _data/program.json jamy.ics
           git commit -m "Program: aktualizace z kalendáře"
           git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Ohlásit změnu vyhledávačům (IndexNow)
+        if: steps.save.outputs.changed == '1'
+        continue-on-error: true
+        run: bash scripts/indexnow.sh
