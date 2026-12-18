@@ -8,6 +8,7 @@ Web úterního jamu kontaktní improvizace v Praze. Statický web postavený na 
 |---|---|
 | program (hudba, kdo hostuje, poznámka, zrušení) | **Google Kalendář „Úterní CI Jams“**, ne soubor (viz níže) |
 | místo, čas, cenu, kdo vede, kontakt, začátek a konec sezóny, časy průběhu večera | `_data/program.json` → `info` (anglické varianty v `info_en`) |
+| měření návštěvnosti (GoatCounter) | `_config.yml` → `goatcounter` (statistiky na https://cijam.goatcounter.com) |
 | texty stránky (nadpisy, „O jamu“, průběh večera, „Jdeš poprvé?“, menu) v CZ i EN | `_data/texts.yml` |
 | pořadatele a jejich odkazy | `_config.yml` → `organizers` |
 | guidelines (doslovný text z PDF) | `_includes/guidelines/cs.md`, `_includes/guidelines/en.md` |

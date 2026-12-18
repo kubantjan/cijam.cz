@@ -20,3 +20,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+
+# Návštěvnost: GoatCounter (bez cookies), statistiky na https://cijam.goatcounter.com
+# Prázdná hodnota měření vypne. Stránky s noindex (kalkulačka) se neměří.
+goatcounter: cijam

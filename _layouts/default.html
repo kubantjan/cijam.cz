@@ -33,6 +33,8 @@
 <link rel="stylesheet" href="/style.css?v={{ v }}">
 {%- if page.app %}<script src="/app.js?v={{ v }}" defer></script>{% endif %}
 {{ page.head }}
+{%- if site.goatcounter != "" and site.goatcounter %}{% unless page.head contains "noindex" %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endunless %}{% endif %}
 </head>
 <body>
 {% include topbar.html %}
