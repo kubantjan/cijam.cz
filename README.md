@@ -34,6 +34,7 @@ index.html, en/index.html, guidelines.html, en/guidelines.html
 app.js                    načte program.json, vykreslí příští jam a další úterky
 _data/program.json        info o jamu + program (program přepisuje synchronizace); /program.json ho jen vydává pro app.js
 robots.txt, sitemap.xml   pro vyhledávače (kalkulačka v sitemapě není a má noindex)
+57bd…5627.txt             klíč IndexNow; scripts/indexnow.sh po změně ohlásí web Bingu a Seznamu
 llms.txt, llms-full.txt   souhrn webu a programu pro AI asistenty (generuje Jekyll z dat)
 jamy.ics                  veřejný kalendář k odběru, generuje ho synchronizace z _data/program.json
 scripts/sync_calendar.py  převod kalendáře na _data/program.json
