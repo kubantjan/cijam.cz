@@ -78,11 +78,15 @@ cs:
   contact: "Kontakt:"
   footer_before: Pořádají
   us_title: O nás
+  us_intro: Úterní jamy pořádají společně Available Collective a Kmen.
+  us_who: Kdo jsme →
+  us_fb: na Facebooku
+  kmen_text: Kmen je komunitní bydlení (cohousing) v pražském Braníku. Jeho obyvatelé sdílí dům se zahradou, společně vaří a pravidelně se schází v kruzích, protože si váží upřímnosti a ohleduplnosti. Pro přátele a sousedy pořádají koncerty, divadlo, deskovky i jamy kontaktní improvizace na zahradě. Od roku 2027 spolupořádají i úterní jamy.
   us_history:
     - Available Collective začal pořádat pravidelné jamy kontaktní improvizace v Praze v roce 2022 pod vedením Tomáše Wortnera. Jako kolektiv pořádá a vede lekce, workshopy a jamy kontaktní improvizace od roku 2021.
     - V roce 2027 jamy pravidelně pokračují každé úterý, nově ve spolupráci s Kmenem.
     - Available Collective je mezinárodní tým tvůrců z oblasti fyzického divadla, tance a hudby. Zajímá nás performance jako způsob bezprostřední komunikace a interakce, na jevišti i ve vztahu s publikem. Naším prvním projektem byl v roce 2021 Performance Dance Jam, dílo na pomezí tance a fyzického divadla, které vzniká jako improvizovaný dialog tvůrců v interakci s publikem. Dnes vedeme workshopy a kurzy v Praze, Vratislavi, Londýně, Sofii a dalších místech.
-  us_members_label: Available Collective
+  us_members_label: Členové
   us_members: Tomáš Wortner (ČR), Janka Hríbiková (SK), Eva Mora (ES), Katarzyna Elperyn (Kamecka) (PL), Aneta Bočková (ČR), Daniel Kearns (UK)
   courses_title: Kurzy
   courses_intro: "Chceš se kontaktní improvizaci věnovat víc? Vedeme i kurzy:"
@@ -166,11 +170,15 @@ en:
   contact: "Contact:"
   footer_before: Organized by
   us_title: About us
+  us_intro: The Tuesday jams are organized together by Available Collective and Kmen.
+  us_who: Who we are →
+  us_fb: on Facebook
+  kmen_text: Kmen is a cohousing community in Braník, Prague. Its residents share a house with a garden, cook together and meet regularly in circles, valuing honesty and consideration. They host concerts, theatre, board games and contact improvisation jams in the garden for friends and neighbours. Since 2027 they co-organize the Tuesday jams.
   us_history:
     - Available Collective started organizing regular contact improvisation jams in Prague in 2022, led by Tomáš Wortner. As a collective, they have been hosting and facilitating classes, workshops and jams of contact improvisation since 2021.
     - In 2027, the jams continue every Tuesday, now in collaboration with Kmen.
     - "Available Collective is an international team of creators working in the field of physical theatre, dance and music. We are interested in performance as a way of immediate communication and interaction: on stage and in relationship with the audience. Our first project was Performance Dance Jam in 2021, a work on the border between dance and physical theatre that arises as an improvised dialogue between creators in interaction with the audience. Currently, we conduct workshops and courses in Prague, Wrocław, London, Sofia and other places."
-  us_members_label: Available Collective
+  us_members_label: Members
   us_members: Tomáš Wortner (CZ), Janka Hríbiková (SK), Eva Mora (ES), Katarzyna Elperyn (Kamecka) (PL), Aneta Bočková (CZ), Daniel Kearns (UK)
   courses_title: Courses
   courses_intro: "Want to go deeper into contact improvisation? We also run courses:"

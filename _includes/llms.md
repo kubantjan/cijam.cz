@@ -32,7 +32,9 @@ Updated {{ site.data.program.updated | date: "%-d %b %Y" }}. Always check https:
 
 {% for para in t.us_history %}{{ para }}
 
-{% endfor %}{{ t.us_members_label }}: {{ t.us_members }}
+{% endfor %}{{ t.us_members_label }} of Available Collective: {{ t.us_members }}
+
+{{ t.kmen_text }}
 
 ## Courses
 

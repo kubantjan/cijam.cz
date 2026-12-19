@@ -51,7 +51,7 @@ layout: default
       <div class="fact"><span class="fact-k">{{ f.price }}</span><span class="fact-v"><b data-f="price">{% include info.html k="price" %}</b><br>{{ f.price_note }}</span></div>
       <div class="fact"><span class="fact-k">{{ f.registration }}</span><span class="fact-v"><b>{{ f.registration_value }}</b><br>{{ f.registration_note }}</span></div>
       <div class="fact"><span class="fact-k">{{ f.hosts }}</span><span class="fact-v"><span data-f="hosts">{% include info.html k="hosts" %}</span></span></div>
-      <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% include organizers.html sep="<br>" %}</b></span></div>
+      <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% for o in site.organizers %}{{ o.name }}{% unless forloop.last %} {{ t.about_and }} {% endunless %}{% endfor %}</b><br><a href="#o-nas">{{ t.us_who }}</a></span></div>
     </div>
   </section>
 
@@ -83,10 +83,17 @@ layout: default
 
   <section id="o-nas" aria-labelledby="h-us">
     <h2 id="h-us">{{ t.us_title }}</h2>
+    <p>{{ t.us_intro }}</p>
+    {%- assign ac = site.organizers[0] %}{% assign kmen = site.organizers[1] %}
+    <h3>{{ ac.name }}</h3>
     {%- for para in t.us_history %}
     <p>{{ para }}</p>
     {%- endfor %}
     <p><b>{{ t.us_members_label }}:</b> {{ t.us_members }}</p>
+    <p><a href="{{ ac.url }}" target="_blank" rel="noopener">{{ ac.name }} {{ t.us_fb }}</a></p>
+    <h3>{{ kmen.name }}</h3>
+    <p>{{ t.kmen_text }}</p>
+    <p><a href="{{ kmen.url }}" target="_blank" rel="noopener">{{ kmen.name }} {{ t.us_fb }}</a></p>
     <h3>{{ t.courses_title }}</h3>
     <p>{{ t.courses_intro }}</p>
     <ul class="courses">
