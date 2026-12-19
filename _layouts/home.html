@@ -97,7 +97,7 @@ layout: default
   </section>
 
   <footer>
-    <p data-wrap="contact"{% unless site.data.program.info.contact != "" %} hidden{% endunless %}>{{ t.contact }} <span data-f="contact">{% include info.html k="contact" %}</span></p>
+    <p data-wrap="contact"{% unless site.data.program.info.contact != "" %} hidden{% endunless %}>{{ t.contact }} <span data-f="contact">{%- assign mail = site.data.program.info.contact -%}{% if mail contains "@" %}<a href="mailto:{{ mail }}">{{ mail }}</a>{% else %}{{ mail }}{% endif %}</span></p>
     <p>{{ t.footer_before }} {% include organizers.html sep=t.about_and %}.</p>
     <p id="updated" hidden></p>
   </footer>
