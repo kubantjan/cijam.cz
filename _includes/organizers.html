@@ -1,5 +1,6 @@
-{%- comment -%} Pořadatelé z _config.yml jako odkazy: "A a B" / "A and B". Parametr: sep {%- endcomment -%}
+{%- comment -%} Jména pořadatelů z _config.yml jako prostý text: "A a B" / "A and B". Parametr: sep.
+Odkazy na jejich Facebook jsou jen v sekci O nás. {%- endcomment -%}
 {%- for o in site.organizers -%}
 {%- unless forloop.first %} {{ include.sep }} {% endunless -%}
-<a href="{{ o.url }}" target="_blank" rel="noopener">{{ o.name }}</a>
+{{ o.name }}
 {%- endfor -%}

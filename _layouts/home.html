@@ -51,7 +51,7 @@ layout: default
       <div class="fact"><span class="fact-k">{{ f.price }}</span><span class="fact-v"><b data-f="price">{% include info.html k="price" %}</b><br>{{ f.price_note }}</span></div>
       <div class="fact"><span class="fact-k">{{ f.registration }}</span><span class="fact-v"><b>{{ f.registration_value }}</b><br>{{ f.registration_note }}</span></div>
       <div class="fact"><span class="fact-k">{{ f.hosts }}</span><span class="fact-v"><span data-f="hosts">{% include info.html k="hosts" %}</span></span></div>
-      <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% for o in site.organizers %}{{ o.name }}{% unless forloop.last %} {{ t.about_and }} {% endunless %}{% endfor %}</b><br><a href="#o-nas">{{ t.us_who }}</a></span></div>
+      <div class="fact"><span class="fact-k">{{ f.organizers }}</span><span class="fact-v"><b>{% include organizers.html sep=t.about_and %}</b><br><a href="#o-nas">{{ t.us_who }}</a></span></div>
     </div>
   </section>
 
